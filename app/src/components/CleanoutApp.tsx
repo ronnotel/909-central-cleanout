@@ -7,6 +7,8 @@ import { DISPOSITIONS, STATUSES } from "@/lib/types";
 type AuthState = {
   authenticated: boolean;
   sampleAccess: boolean;
+  mode?: "cloudflare-access" | "code" | "none";
+  email?: string | null;
 };
 
 type LotsPayload = {
@@ -75,10 +77,16 @@ export default function CleanoutApp() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(HELPER_KEY) ?? "";
-    setHelperName(stored);
     void fetch("/api/auth")
       .then((r) => r.json())
-      .then((j: AuthState) => setAuth(j))
+      .then((j: AuthState) => {
+        setAuth(j);
+        if (j.email && !stored) {
+          setHelperName(j.email.split("@")[0] || j.email);
+        } else {
+          setHelperName(stored);
+        }
+      })
       .catch(() => setAuth({ authenticated: false, sampleAccess: true }));
   }, []);
 
@@ -201,7 +209,9 @@ export default function CleanoutApp() {
           </h1>
           <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">
             A shared board for family and friends clearing the house before close.
-            Enter the household access code to browse lots and log resolutions.
+            Production is gated by Cloudflare Access on{" "}
+            <span className="whitespace-nowrap">909cleanout.baakkonen.org</span>.
+            Locally, enter the household access code.
           </p>
           <form onSubmit={unlock} className="mt-8 space-y-4">
             <label className="block text-sm text-[var(--ink-soft)]">

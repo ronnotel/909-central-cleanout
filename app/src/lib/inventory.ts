@@ -1,5 +1,4 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import inventoryData from "../../data/inventory.json";
 import { sql } from "./db";
 import type {
   CatalogItem,
@@ -14,23 +13,15 @@ import { DISPOSITIONS, STATUSES } from "./types";
 const CLOSING_DATE = "2027-01-04";
 const ALBUM_URL = "https://photos.app.goo.gl/79kGnbZpB2TvTss19";
 
-let cachedInventory: InventoryFile | null = null;
+const inventory = inventoryData as InventoryFile;
 let seeded = false;
 
 export function getAlbumUrl(): string {
-  return ALBUM_URL;
+  return inventory.meta?.album_url || ALBUM_URL;
 }
 
 export function getClosingDate(): string {
   return CLOSING_DATE;
-}
-
-async function loadInventory(): Promise<InventoryFile> {
-  if (cachedInventory) return cachedInventory;
-  const filePath = path.join(process.cwd(), "data", "inventory.json");
-  const raw = await readFile(filePath, "utf8");
-  cachedInventory = JSON.parse(raw) as InventoryFile;
-  return cachedInventory;
 }
 
 function parsePhotos(photos: string): string[] {
@@ -49,7 +40,6 @@ function normalizeStatus(value: string): LotStatus {
 
 async function ensureSeeded(): Promise<void> {
   if (seeded) return;
-  const inventory = await loadInventory();
   const existing = await sql<{ item_id: string }>(
     "select item_id from lot_state limit 1",
   );
@@ -104,9 +94,15 @@ export async function listLots(filters: {
   disposition?: string;
   status?: string;
   assignee?: string;
-}): Promise<{ lots: LotView[]; meta: InventoryFile["meta"]; rooms: string[]; categories: string[]; sections: string[]; assignees: string[] }> {
+}): Promise<{
+  lots: LotView[];
+  meta: InventoryFile["meta"];
+  rooms: string[];
+  categories: string[];
+  sections: string[];
+  assignees: string[];
+}> {
   await ensureSeeded();
-  const inventory = await loadInventory();
   const states = await sql<LotStateRow>("select * from lot_state");
   const byId = new Map(states.map((s) => [s.item_id, s]));
   let lots = inventory.items.map((item) => mergeLot(item, byId.get(item.id)));
@@ -168,7 +164,6 @@ export async function listLots(filters: {
 
 export async function getLot(id: string): Promise<LotView | null> {
   await ensureSeeded();
-  const inventory = await loadInventory();
   const item = inventory.items.find((i) => i.id === id);
   if (!item) return null;
   const rows = await sql<LotStateRow>(
@@ -215,20 +210,21 @@ export async function updateLot(
       ? patch.resolutionNote.trim()
       : current.resolutionNote;
   const actor = patch.actor.trim() || "helper";
+  const updatedAt = new Date().toISOString();
 
   await sql(
     `insert into lot_state
       (item_id, disposition, status, assignee, due_note, resolution_note, updated_at, updated_by)
-     values ($1, $2, $3, $4, $5, $6, now(), $7)
+     values ($1, $2, $3, $4, $5, $6, $7, $8)
      on conflict (item_id) do update set
        disposition = excluded.disposition,
        status = excluded.status,
        assignee = excluded.assignee,
        due_note = excluded.due_note,
        resolution_note = excluded.resolution_note,
-       updated_at = now(),
+       updated_at = excluded.updated_at,
        updated_by = excluded.updated_by`,
-    [id, disposition, status, assignee, dueNote, resolutionNote, actor],
+    [id, disposition, status, assignee, dueNote, resolutionNote, updatedAt, actor],
   );
 
   const changes: string[] = [];
@@ -243,9 +239,9 @@ export async function updateLot(
 
   if (changes.length > 0) {
     await sql(
-      `insert into lot_events (item_id, event_type, detail, actor)
-       values ($1, $2, $3, $4)`,
-      [id, "update", changes.join("; "), actor],
+      `insert into lot_events (item_id, event_type, detail, actor, created_at)
+       values ($1, $2, $3, $4, $5)`,
+      [id, "update", changes.join("; "), actor, updatedAt],
     );
   }
 
@@ -254,7 +250,6 @@ export async function updateLot(
 
 export async function getProgress(): Promise<ProgressStats> {
   await ensureSeeded();
-  const inventory = await loadInventory();
   const states = await sql<LotStateRow>("select * from lot_state");
   const byId = new Map(states.map((s) => [s.item_id, s]));
   const lots = inventory.items.map((item) => mergeLot(item, byId.get(item.id)));
@@ -292,6 +287,5 @@ export async function getProgress(): Promise<ProgressStats> {
 }
 
 export async function getCloserLook() {
-  const inventory = await loadInventory();
   return inventory.needs_closer_look ?? [];
 }

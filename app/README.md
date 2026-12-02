@@ -2,6 +2,8 @@
 
 Web app for helpers clearing **909 Central Ave, Wilmette** before the **January 4, 2027** closing.
 
+**Production target:** [https://909cleanout.baakkonen.org](https://909cleanout.baakkonen.org) behind **Cloudflare Access** (signed-in only).
+
 ## Features
 
 - Browse / filter / search catalog lots (room, category, section, disposition, assignee)
@@ -12,12 +14,12 @@ Web app for helpers clearing **909 Central Ave, Wilmette** before the **January 
 
 ## Stack
 
-- Next.js (App Router) + Tailwind
-- Catalog seed: `data/inventory.json` (copied from repo root `inventory.json`)
-- Durable state: Postgres when `DATABASE_URL` is set (Cursor publish-app), otherwise in-memory PGlite locally
-- Access gate: household `ACCESS_CODE` (local preview default: `cleanout`)
+- Next.js App Router (vinext on Cloudflare Workers for production)
+- Catalog seed: `data/inventory.json`
+- Durable state: **Cloudflare D1** (`DB` binding) in production; local PGlite / optional Postgres for Node preview
+- Auth: **Cloudflare Access** in production (`Cf-Access-Authenticated-User-Email`); local household code fallback (`ACCESS_CODE`, preview default `cleanout`)
 
-## Local
+## Local (Node / Cursor preview)
 
 ```bash
 cd app
@@ -25,8 +27,18 @@ npm install
 env -u DATABASE_URL npm run dev
 ```
 
-Open http://127.0.0.1:3000 and use access code `cleanout`.
+Open http://127.0.0.1:3000 — access code `cleanout`.
 
-## Publish
+## Local (Workers / vinext)
 
-Declared in `cursor-app.json` (`database: postgres`). Bind secret `ACCESS_CODE` before publishing for production. Build runs migrations via `npm run build`.
+```bash
+npm run dev:vinext
+```
+
+## Deploy
+
+```bash
+npm run deploy:vinext
+```
+
+Then attach custom domain + Cloudflare Access. Full checklist: [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
