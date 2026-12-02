@@ -1,6 +1,6 @@
 # 909 Central Cleanout
 
-Household item disposal catalog for **909 Central Ave, Wilmette, IL**, to be cleared before the **January 4, 2027** closing. Each item or lot will be marked **gift**, **donate**, **sell**, or **haul** (or **keep/conveys** for things that may stay with the house).
+Household item disposal catalog for **909 Central Ave, Wilmette, IL**, to be cleared before the **January 4, 2027** closing. The sale is **as-is**. Each item or lot will be marked **gift**, **donate**, **sell**, or **haul** (or **keep/conveys** for things that may stay with the house).
 
 ## Photo album
 
@@ -8,17 +8,25 @@ All source photos are in the public Google Photos album:
 
 **[909 Central Cleanout](https://photos.app.goo.gl/79kGnbZpB2TvTss19)**
 
-28 photos, no videos, taken Friday, November 27, 2026, starting about 9:10 AM America/Chicago. Photo numbers in the catalog (for example, Photo 01) follow album order. Raw image files are not stored in this repository.
+**37 photos**, no videos. Interior photos (Photo 01–Photo 28) were taken Friday, November 27, 2026, starting about 9:10 AM America/Chicago. Exterior photos (Photo 29–Photo 37) were added Wednesday, December 2, 2026, about 3:44–3:46 PM America/Chicago. Photo numbers in the catalog follow album order. Raw image files are not stored in this repository.
+
+## Contract notes
+
+Per ¶7, these stay with the house and are not disposal lots: planted vegetation, hardscape, storms and screens, the video doorbell, the garage door opener and remotes, light fixtures, and the sump pump.
+
+The seller may remove these excluded items: the sprinkler system, the security system, an outdoor shed, a playset, an attached gas grill, and an invisible fence.
+
+Neighbor telecom drop lines are not cataloged.
 
 ## What's in the catalog
 
 | Section | Count | What it covers |
 |---|---|---|
-| Itemized pieces | **64** | Higher-value, bulky, or distinct decision items (furniture, appliances, electronics, fitness equipment, notable art, and similar) |
-| Grouped lots | **22** | Low-value miscellaneous items, grouped by room or category, using a roughly **$25–$50** individual resale/replacement threshold |
-| Fixture / conveyance checks | **6** | Installed house features listed so conveyance can be confirmed; not assumed to be part of the cleanout |
+| Itemized pieces | **78** | Higher-value, bulky, or distinct decision items (furniture, appliances, electronics, fitness equipment, bikes, ladders, major tools, notable art, and similar) |
+| Grouped lots | **32** | Low-value miscellaneous items, grouped by room or category, using a roughly **$25–$50** individual resale/replacement threshold |
+| Fixture / conveyance checks | **9** | Installed house features and contract stay/exclusion items listed so conveyance can be confirmed; not assumed to be part of the cleanout |
 
-Built-in cabinets, bookcases, blinds, the water heater, and similar fixtures are called out separately. The wall-mounted TV and the LG washer/dryer are itemized because they are the most likely appliances to be treated as removable personal property.
+Built-in cabinets, bookcases, blinds, the water heater, the rear deck and paver patio, planted vegetation, and similar fixtures are called out separately. The wall-mounted TV, the LG washer/dryer, the Tesla Wall Connector, and the rear-deck gas grill are called out because they need an explicit stay-or-remove decision.
 
 ## Disposition legend
 

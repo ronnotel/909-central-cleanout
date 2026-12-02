@@ -5,11 +5,11 @@
     "purpose": "Catalog of remaining household items to gift, donate, sell, or haul before the January 4, 2027 closing.",
     "album_title": "909 Central Cleanout",
     "album_url": "https://photos.app.goo.gl/79kGnbZpB2TvTss19",
-    "photos_in_album": 28,
+    "photos_in_album": 37,
     "videos_in_album": 0,
     "captions_in_album": 0,
-    "photos_taken": "Friday, November 27, 2026, starting about 9:10 AM America/Chicago",
-    "threshold": "Items with an estimated individual resale or replacement value under about $25\u2013$50 are grouped into lots by room or category. Furniture, appliances, electronics, fitness equipment, instruments, and notable art or decor are itemized even when used condition may limit price. Built-in fixtures are listed in a separate section so conveyance can be confirmed; they are not assumed to be part of the cleanout.",
+    "photos_taken": "Interior photos: Friday, November 27, 2026, starting about 9:10 AM America/Chicago. Exterior photos (Photo 29\u2013Photo 37): Wednesday, December 2, 2026, about 3:44\u20133:46 PM America/Chicago.",
+    "threshold": "Items with an estimated individual resale or replacement value under about $25\u2013$50 are grouped into lots by room or category. Furniture, appliances, electronics, fitness equipment, instruments, notable art or decor, bikes, ladders, and major tools or yard equipment are itemized even when used condition may limit price. Built-in fixtures and items that stay under the as-is contract (\u00b67) are listed in a separate section so conveyance can be confirmed; they are not assumed to be part of the cleanout. Contract exclusions the seller may remove (sprinkler system, security system, outdoor shed, playset, attached gas grill, and invisible fence) are itemized or flagged when visible; they are not treated as automatic stay-with-the-house items.",
     "disposition_values": [
       "gift",
       "donate",
@@ -19,11 +19,35 @@
       "TBD"
     ],
     "counts": {
-      "itemized_items": 64,
-      "grouped_lots": 22,
-      "fixture_entries": 6,
-      "photos": 28,
-      "videos": 0
+      "itemized_items": 78,
+      "grouped_lots": 32,
+      "fixture_entries": 9,
+      "photos": 37,
+      "videos": 0,
+      "new_exterior_photos_2026-12-02": 9
+    },
+    "contract_notes": {
+      "sale": "As-is",
+      "paragraph_7_stays_with_house": [
+        "planted vegetation",
+        "hardscape",
+        "storms and screens",
+        "video doorbell",
+        "garage door opener and remotes",
+        "light fixtures",
+        "sump pump"
+      ],
+      "exclusions_seller_may_remove": [
+        "sprinkler system",
+        "security system",
+        "outdoor shed",
+        "playset",
+        "attached gas grill",
+        "invisible fence"
+      ],
+      "do_not_list": [
+        "neighbor telecom drop lines"
+      ]
     }
   },
   "items": [
@@ -371,13 +395,13 @@
     {
       "id": "ITEM-026",
       "section": "itemized",
-      "name": "Rear-deck patio set (table, chairs, umbrella)",
+      "name": "Rear-deck patio table, chairs, and teal umbrella",
       "category": "Outdoor/Patio",
-      "room": "Rear deck, seen through the sliding door",
-      "description": "Wood deck furniture visible through the office slider: a patio table, several chairs, and a teal/green market umbrella (closed). Exact count and condition are only partly visible through the glass.",
-      "photos": "Photo 09",
+      "room": "Rear wood deck",
+      "description": "Patio set on the rear wood deck: a closed teal/green market umbrella, a metal patio table, and several metal patio chairs (one with a light-colored seat visible). First seen through the office sliding door and later photographed from the yard. The wood deck, stairs, railings, and lattice are house structure and convey (see fixtures). The gas grill on the same deck is listed separately as ITEM-077.",
+      "photos": "Photo 09, Photo 34",
       "disposition": "TBD",
-      "notes": "Confirm this is in the cleanout scope. If yes: sell, donate, or haul \u2014 bulky and weather-exposed. Photograph up close before listing. Not inventoried from the deck itself."
+      "notes": "Sell, donate, or haul as a set. Distinct from the backyard paver-patio furniture (ITEM-075). The deck itself stays with the house."
     },
     {
       "id": "ITEM-027",
@@ -1038,6 +1062,303 @@
       "photos": "Photo 04, Photo 10, Photo 11, Photo 12, Photo 16, Photo 17, Photo 18, Photo 19, Photo 22, Photo 28",
       "disposition": "TBD",
       "notes": "Leave in place unless a listed exclusion or a specific removal plan says otherwise. Standard fixtures \u2014 assumed to stay."
+    },
+    {
+      "id": "ITEM-065",
+      "section": "itemized",
+      "name": "Trek hybrid / road bicycle (wall-mounted)",
+      "category": "Fitness/Sports",
+      "room": "Garage",
+      "description": "Blue-and-black Trek bicycle hung on a Rubbermaid FastTrack wall rack, with a helmet hanging from the frame, a small saddle bag, and a handlebar light. Appears complete and in used, slightly dusty condition.",
+      "photos": "Photo 29",
+      "disposition": "TBD",
+      "notes": "Sell or donate. Easy to list if the drivetrain is sound. The wall rack is in LOT-027."
+    },
+    {
+      "id": "ITEM-066",
+      "section": "itemized",
+      "name": "Silver step-through hybrid bicycle",
+      "category": "Fitness/Sports",
+      "room": "Garage",
+      "description": "Silver/white step-through (comfort or hybrid) bicycle leaning against the garage wall, with a water-bottle cage. Used condition.",
+      "photos": "Photo 29",
+      "disposition": "TBD",
+      "notes": "Sell or donate. Separate from the wall-mounted Trek."
+    },
+    {
+      "id": "ITEM-067",
+      "section": "itemized",
+      "name": "Additional dark bicycle (leaning)",
+      "category": "Fitness/Sports",
+      "room": "Garage",
+      "description": "A darker bicycle appears to be leaning behind or alongside the silver step-through (dark handlebars, frame, and pedal are visible). It is partly obscured, so the brand and exact condition are not confirmed.",
+      "photos": "Photo 29",
+      "disposition": "TBD",
+      "notes": "Confirm it is a third bicycle before listing. Sell or donate if complete. See the closer-look list."
+    },
+    {
+      "id": "ITEM-068",
+      "section": "itemized",
+      "name": "Electric cart-style pressure washer",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Black wheeled electric pressure washer with an induction-motor base, onboard detergent tank, coiled hose, and a wand with a blue trigger handle. Used but appears complete. Brand marking is only partly legible.",
+      "photos": "Photo 29",
+      "disposition": "TBD",
+      "notes": "Sellable if it runs; otherwise haul. Drain water before a move or storage."
+    },
+    {
+      "id": "ITEM-069",
+      "section": "itemized",
+      "name": "RYOBI 10-inch portable table saw on stand",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Gray-and-yellow RYOBI 10-inch portable table saw mounted on a white RYOBI stand, with fence and blade guard in place. Used, dusty shop condition, looks complete.",
+      "photos": "Photo 30",
+      "disposition": "TBD",
+      "notes": "Among the easier garage items to sell. Test before listing. Needs two people or a dolly to move with the stand."
+    },
+    {
+      "id": "ITEM-070",
+      "section": "itemized",
+      "name": "Yellow portable air compressor",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Yellow horizontal-tank portable air compressor on casters, sitting next to the table saw. Brand lettering on the tank is only partly legible. Used shop condition.",
+      "photos": "Photo 30",
+      "disposition": "TBD",
+      "notes": "Sell if it builds pressure; otherwise haul (tanks should not be discarded casually). Distinct from the red shop vac beside it."
+    },
+    {
+      "id": "ITEM-071",
+      "section": "itemized",
+      "name": "20-inch electric snowblower",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Blue-and-black single-stage electric snow thrower, marked 20-inch, on two wheels, parked in the garage corner. Used condition; exact voltage/brand not fully readable (80-volt class appearance).",
+      "photos": "Photo 29, Photo 30",
+      "disposition": "TBD",
+      "notes": "Sell or donate in season; otherwise haul. Confirm whether a battery is stored with it."
+    },
+    {
+      "id": "ITEM-072",
+      "section": "itemized",
+      "name": "Green walk-behind lawn mower",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Green walk-behind mower (rear-bag or similar style) tucked in the garage corner by fertilizer bags. Dusty and used; deck and brand are only partly visible.",
+      "photos": "Photo 32",
+      "disposition": "TBD",
+      "notes": "Sell if it starts and the deck is sound; otherwise haul. Drain fuel before a move. Fertilizer bags next to it are in LOT-026."
+    },
+    {
+      "id": "ITEM-073",
+      "section": "itemized",
+      "name": "Red fiberglass extension ladder",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Red fiberglass extension ladder standing vertically against the back garage wall (Werner-style appearance), used shop condition.",
+      "photos": "Photo 29",
+      "disposition": "TBD",
+      "notes": "Sell or donate. Distinct from the aluminum ladder lying against the house foundation (ITEM-074). Check the rope, rungs, and feet before listing."
+    },
+    {
+      "id": "ITEM-074",
+      "section": "itemized",
+      "name": "Aluminum extension ladder (against the foundation)",
+      "category": "Tools/Garage",
+      "room": "Side yard, against the house foundation",
+      "description": "White/silver aluminum extension ladder with orange end caps, lying in the leaf mulch along the painted brick foundation under a basement window. Weathered and leaf-covered; appears to be a usable extension ladder left outdoors.",
+      "photos": "Photo 37",
+      "disposition": "TBD",
+      "notes": "Sell, donate, or haul depending on rail and rung condition after it is cleaned up. Do not leave it on the foundation at turnover."
+    },
+    {
+      "id": "ITEM-075",
+      "section": "itemized",
+      "name": "Backyard paver-patio furniture set",
+      "category": "Outdoor/Patio",
+      "room": "Backyard paver patio",
+      "description": "Patio grouping on and beside the paver patio: two matching gray wicker-look chairs with black frames; a matching gray wicker loveseat/bench; at least one gray Adirondack chair (a second may be behind the blue bin); one weathered white slat lounge chair, tipped and worn; a dark rectangular coffee table; a small folding side table; and a closed gray market umbrella on a heavy square base. Furniture is used and seasonally weathered. The paver patio, masonry fire pit, raised beds, fence, and planted hedges convey with the house (see fixtures).",
+      "photos": "Photo 33",
+      "disposition": "TBD",
+      "notes": "Sell or donate as a set, or split the better gray wicker pieces from the worn slat chair. Distinct from the rear-deck set (ITEM-026). The built-in fire pit stays."
+    },
+    {
+      "id": "ITEM-076",
+      "section": "itemized",
+      "name": "Portable fire bowl",
+      "category": "Outdoor/Patio",
+      "room": "Backyard paver patio",
+      "description": "Small black metal fire bowl or portable fire pit on legs (Fire Sense or similar class) sitting on the pavers, separate from the built-in masonry fire pit.",
+      "photos": "Photo 33",
+      "disposition": "TBD",
+      "notes": "Sell, donate, or haul. Do not confuse with the masonry fire pit, which is hardscape and stays."
+    },
+    {
+      "id": "ITEM-077",
+      "section": "itemized",
+      "name": "Rear-deck gas grill",
+      "category": "Outdoor/Patio",
+      "room": "Rear wood deck",
+      "description": "Stainless-and-gray gas grill with the lid closed, standing on the rear deck beside the sliding door and railing. Appears to be a typical cart-style gas grill and is the attached/outdoor gas grill described as a contract exclusion that the seller may remove.",
+      "photos": "Photo 34",
+      "disposition": "TBD",
+      "notes": "Contract exclusion: the seller may remove this. Suggested options are take, sell, or haul \u2014 not assumed to convey. Confirm hookup and whether a tank or hard line is involved before disconnecting. The deck itself stays."
+    },
+    {
+      "id": "ITEM-078",
+      "section": "itemized",
+      "name": "UniFi access point (garage)",
+      "category": "Electronics",
+      "room": "Garage, on the wall near the EV charger",
+      "description": "White Ubiquiti UniFi wireless access point mounted on the garage wall beside the Tesla Wall Connector, with a visible 'U' logo. This is removable network equipment, not a house fixture under \u00b67.",
+      "photos": "Photo 32",
+      "disposition": "TBD",
+      "notes": "Take or remove and factory-reset with the rest of the 909 network gear. Do not leave it configured for a new occupant unless that is a deliberate handoff. Not the same item as the Tesla charger."
+    },
+    {
+      "id": "LOT-023",
+      "section": "grouped lot",
+      "name": "Garage long-handled yard and snow tools",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Assorted long-handled tools on wall racks and in corners: a leaf rake, an orange snow pusher/shovel, additional shovels, a push broom, loppers or similar long cutters with colored handles, and other rakes and poles.",
+      "photos": "Photo 30, Photo 31",
+      "disposition": "TBD",
+      "notes": "Donate as a yard-tool lot, or haul anything with broken handles. Individually under the value threshold; useful as a group."
+    },
+    {
+      "id": "LOT-024",
+      "section": "grouped lot",
+      "name": "Garage tool cases and small power tools",
+      "category": "Tools/Garage",
+      "room": "Garage, on the black wire shelves",
+      "description": "Kobalt hard case, a gray Craftsman toolbox, a silver toolbox, an orange Black+Decker-style leaf blower on the top shelf, a green/gray compact power tool (jigsaw or similar), plus brushes, gloves, and other small hand tools on the shelves.",
+      "photos": "Photo 31",
+      "disposition": "TBD",
+      "notes": "Open the cases before a pickup \u2014 they may hold more valuable tools. Sell or donate useful tools; haul empties and broken pieces. The shelving itself is LOT-025."
+    },
+    {
+      "id": "LOT-025",
+      "section": "grouped lot",
+      "name": "Black wire shelving units in the garage",
+      "category": "Storage/Misc",
+      "room": "Garage",
+      "description": "Tall black wire shelving (about two bay widths near the side door, plus a narrower rack by the window) used to hold tools, cords, and supplies.",
+      "photos": "Photo 31, Photo 32",
+      "disposition": "TBD",
+      "notes": "Donate or sell the empty racks after they are cleared. Confirm they are freestanding and not screwed in as built-ins. The white wood shelves along the other wall may be built-in; see fixtures/closer look."
+    },
+    {
+      "id": "LOT-026",
+      "section": "grouped lot",
+      "name": "Garage chemicals, fuel, fertilizer, and consumables",
+      "category": "Storage/Misc",
+      "room": "Garage, on the white wood shelves and floor",
+      "description": "Motor-oil and other automotive bottles, a red plastic gas can, a small green fuel or propane canister, spray bottles, a grass-seed bag, Scotts-style lawn fertilizer bags (including a 'Step' bag), white jugs, a bag of ice melt or similar, paper towels, and coiled orange extension cords on the window-side rack.",
+      "photos": "Photo 32",
+      "disposition": "TBD",
+      "notes": "Do not leave open fuel or chemicals at turnover. Take usable product, or dispose of it properly \u2014 this is not a standard donate/haul pile. Extension cords can be donated or sold with the tool lot."
+    },
+    {
+      "id": "LOT-027",
+      "section": "grouped lot",
+      "name": "Garage hanging miscellany and bike racks",
+      "category": "Storage/Misc",
+      "room": "Garage",
+      "description": "Folding camp or beach chairs (including a floral/blue pair and a blue chair) hung on a wall rack, hanging black bags or soft cases, a white tubular frame or sled-like item, and Rubbermaid FastTrack horizontal bike racks (one in use, one mostly empty).",
+      "photos": "Photo 29, Photo 30",
+      "disposition": "TBD",
+      "notes": "Donate the chairs and racks, or haul worn bags. The FastTrack rails are removable personal property, not garage fixtures."
+    },
+    {
+      "id": "LOT-028",
+      "section": "grouped lot",
+      "name": "Garage cooler, shop vac, and utility items",
+      "category": "Tools/Garage",
+      "room": "Garage",
+      "description": "Green Coleman cooler, a red shop vacuum, a folding red-and-black hand truck or luggage cart, a galvanized metal can, a blue 'Do It Right' bucket, and similar utility items on the floor.",
+      "photos": "Photo 30, Photo 31",
+      "disposition": "TBD",
+      "notes": "Donate or sell the cooler, vac (if it runs), and hand truck. Haul cracked plastic. The yellow machine next to the vac is the air compressor (ITEM-070), not a vac."
+    },
+    {
+      "id": "LOT-029",
+      "section": "grouped lot",
+      "name": "Under-deck garden accessories",
+      "category": "Outdoor/Patio",
+      "room": "Under the rear deck",
+      "description": "Brown wicker-look hose-reel cabinet with a crank handle and a black garden hose, a galvanized watering can, a white tank pump sprayer, a black metal rolling stand, and a green saucer or lid, all stored on the brick under the deck. The deck structure and brick paving stay with the house.",
+      "photos": "Photo 35",
+      "disposition": "TBD",
+      "notes": "Donate or haul as a garden lot. The hose-reel box is the most useful piece in the group. This is a garden hose, not the in-ground sprinkler system."
+    },
+    {
+      "id": "LOT-030",
+      "section": "grouped lot",
+      "name": "Potted plants and solar path light at the rear walk",
+      "category": "Outdoor/Patio",
+      "room": "Rear walk, at the foot of the deck",
+      "description": "Two container plants in pots (one gray, one blue) with mixed live and spent growth, plus a small stake-style solar path light in the mulch. These are container plants and a removable light, not planted vegetation or installed light fixtures.",
+      "photos": "Photo 34",
+      "disposition": "TBD",
+      "notes": "Take, gift, or donate the pots; discard spent plants if not worth keeping. The in-ground shrubs and the eave/porch light fixtures stay with the house."
+    },
+    {
+      "id": "LOT-031",
+      "section": "grouped lot",
+      "name": "Under-porch scrap and debris",
+      "category": "Storage/Misc",
+      "room": "Under the painted porch stairs (rear/side walk)",
+      "description": "Loose scrap under the porch: leftover bricks and broken masonry, scrap wood, a terracotta pot fragment, and other debris in the leaves. Installed concrete walks, porch structure, and in-place brick are hardscape and stay. A thin blue line or cable is also visible under the porch (see fixtures/closer look \u2014 do not treat it as a neighbor telecom drop).",
+      "photos": "Photo 36",
+      "disposition": "TBD",
+      "notes": "Haul the loose debris so the porch underside is left reasonably clean. Do not pull installed walks or structure. Confirm what the blue line is before cutting it."
+    },
+    {
+      "id": "LOT-032",
+      "section": "grouped lot",
+      "name": "Backyard patio loose accessories",
+      "category": "Outdoor/Patio",
+      "room": "Backyard paver patio",
+      "description": "Blue storage bin or cooler, a long metal pole leaning across the patio, a broom or similar handled tool, and a short coiled hose or cable on the pavers.",
+      "photos": "Photo 33",
+      "disposition": "TBD",
+      "notes": "Donate or haul. Low value; clear them with the patio furniture so the hardscape can be left clean."
+    },
+    {
+      "id": "FIXTURE-007",
+      "section": "fixture / conveyance",
+      "name": "Tesla Wall Connector (hardwired in the garage)",
+      "category": "Electronics",
+      "room": "Garage wall",
+      "description": "White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078).",
+      "photos": "Photo 29, Photo 32",
+      "disposition": "TBD",
+      "notes": "Not named in \u00b67 (items that stay) and not named in the contract exclusions the seller may remove. Because it is hardwired, treat this as a conveyance decision: confirm whether it stays with the house or is professionally removed. Do not assume it is a disposal lot."
+    },
+    {
+      "id": "FIXTURE-008",
+      "section": "fixture / conveyance",
+      "name": "Exterior hardscape, planted vegetation, and light fixtures",
+      "category": "Outdoor/Patio",
+      "room": "Rear deck, backyard patio, walks, and yards",
+      "description": "Items that stay with the house under the as-is contract and \u00b67, as seen in the new exterior photos: the rear wood deck, stairs, railings, and lattice; the paver patio; the built-in masonry block fire pit; wooden raised garden beds; fences; concrete walks and steps; in-ground planted trees, shrubs, and hedges; and installed exterior light fixtures (eave floods and a porch coach light). Storms and screens, the video doorbell, the garage door opener and remotes, and the sump pump also stay under \u00b67 even though they are not the subject of these new photos. An outdoor shed and a playset are contract exclusions the seller may remove, but neither is visible in the new photos.",
+      "photos": "Photo 33, Photo 34, Photo 35, Photo 36, Photo 37",
+      "disposition": "TBD",
+      "notes": "Keep/conveys. Do not add these to gift/donate/sell/haul lots. Loose patio furniture, the portable fire bowl, the deck grill, potted plants, and debris are listed separately as personal property."
+    },
+    {
+      "id": "FIXTURE-009",
+      "section": "fixture / conveyance",
+      "name": "Possible sprinkler or invisible-fence wiring (confirm)",
+      "category": "Outdoor/Patio",
+      "room": "Under the porch and yard (not fully visible)",
+      "description": "A thin blue line or cable is visible in the debris under the porch. The in-ground sprinkler system and an invisible fence are contract exclusions the seller may remove, but neither system is clearly photographed as a complete installation. Neighbor telecom drop lines are not part of this catalog and should not be listed or disturbed.",
+      "photos": "Photo 36",
+      "disposition": "TBD",
+      "notes": "Confirm what the line is before cutting or leaving it. If it is the sprinkler system or an invisible fence, the seller may remove it under the contract exclusions. If it is something else, leave it in place unless it is clearly debris. Do not treat neighbor telecom drops as a lot."
     }
   ],
   "needs_closer_look": [
@@ -1100,6 +1421,51 @@
       "topic": "Hall rug extent and mattress conditions",
       "detail": "The hallway rug is only visible at the linen-closet door, and mattresses on both upstairs beds were not inspected for stains or type (innerspring vs. foam).",
       "photos": "Photo 18, Photo 25, Photo 28"
+    },
+    {
+      "topic": "Possible third bicycle in the garage",
+      "detail": "A darker bicycle appears to be leaning behind the silver step-through in Photo 29 (ITEM-067). Brand and completeness are not confirmed.",
+      "photos": "Photo 29"
+    },
+    {
+      "topic": "Tesla Wall Connector conveyance",
+      "detail": "A hardwired Tesla Wall Connector is installed in the garage and was powered when photographed. It is not named in \u00b67 or in the list of exclusions the seller may remove, so it needs an explicit stay-or-remove decision.",
+      "photos": "Photo 29, Photo 32"
+    },
+    {
+      "topic": "Blue line under the porch",
+      "detail": "A thin blue line or cable runs through the underside of the porch. It may be irrigation, invisible-fence wire, or something else. Confirm before cutting. Do not disturb neighbor telecom drops.",
+      "photos": "Photo 36"
+    },
+    {
+      "topic": "White wood garage shelves",
+      "detail": "The white wood shelving along the garage wall may be built-in. Confirm whether the shelves stay; the contents do not convey.",
+      "photos": "Photo 32"
+    },
+    {
+      "topic": "Outdoor shed and playset not in the new photos",
+      "detail": "The contract lets the seller remove an outdoor shed and a playset. Neither is visible in the nine new exterior photos. If they exist elsewhere on the property, they still need a disposition.",
+      "photos": ""
+    },
+    {
+      "topic": "Snowblower battery and exact model",
+      "detail": "The 20-inch electric snowblower looks like an 80-volt-class machine, but the brand and whether a battery is stored with it were not fully readable.",
+      "photos": "Photo 29, Photo 30"
+    },
+    {
+      "topic": "Yellow air compressor brand",
+      "detail": "The yellow portable compressor sits next to the RYOBI saw; tank lettering was only partly legible.",
+      "photos": "Photo 30"
+    },
+    {
+      "topic": "Gas grill hookup",
+      "detail": "The rear-deck grill appears to be a cart-style gas grill and is treated as the attached gas grill the seller may remove. Confirm whether it is on a tank or a hard line before disconnecting.",
+      "photos": "Photo 34"
+    },
+    {
+      "topic": "Second Adirondack chair",
+      "detail": "At least one gray Adirondack is clear on the backyard patio; a second chair may be behind or under the blue bin.",
+      "photos": "Photo 33"
     }
   ]
 }
