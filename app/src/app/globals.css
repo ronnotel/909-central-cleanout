@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1c2a24;
+  --ink-soft: #3d4f46;
+  --paper: #eef3ef;
+  --paper-deep: #dfe8e2;
+  --leaf: #2f6b4f;
+  --leaf-deep: #1f4a37;
+  --clay: #b86b45;
+  --mist: #9bb0a4;
+  --line: rgba(28, 42, 36, 0.12);
+  --glow: rgba(47, 107, 79, 0.14);
+  --shadow: 0 18px 50px rgba(28, 42, 36, 0.08);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(155, 176, 164, 0.45), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(184, 107, 69, 0.12), transparent 55%),
+    linear-gradient(180deg, #f5f8f5 0%, var(--paper) 45%, #e7eee9 100%);
+  font-family: var(--font-body);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(28, 42, 36, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 42, 36, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+}
+
+a {
+  color: var(--leaf-deep);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(47, 107, 79, 0.22);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-fade {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.lot-row {
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lot-row:hover,
+.lot-row[data-active="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(47, 107, 79, 0.28);
+}
+
+.lot-row[data-active="true"] {
+  transform: translateX(2px);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.status-pill[data-status="open"] {
+  color: var(--ink-soft);
+}
+
+.status-pill[data-status="in progress"] {
+  color: var(--clay);
+  border-color: rgba(184, 107, 69, 0.35);
+  background: rgba(184, 107, 69, 0.08);
+}
+
+.status-pill[data-status="done"] {
+  color: var(--leaf-deep);
+  border-color: rgba(47, 107, 79, 0.35);
+  background: rgba(47, 107, 79, 0.08);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field:focus {
+  border-color: rgba(47, 107, 79, 0.55);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--leaf);
+  color: #f7fbf8;
+  box-shadow: 0 10px 24px rgba(47, 107, 79, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--leaf-deep);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.progress-bar {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(28, 42, 36, 0.08);
+  overflow: hidden;
+}
+
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--leaf), #5d9a74);
+  transition: width 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .lot-row,
+  .btn,
+  .progress-bar > span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
