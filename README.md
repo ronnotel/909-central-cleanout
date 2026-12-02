@@ -26,7 +26,7 @@ Neighbor telecom drop lines are not cataloged.
 | Grouped lots | **32** | Low-value miscellaneous items, grouped by room or category, using a roughly **$25–$50** individual resale/replacement threshold |
 | Fixture / conveyance checks | **9** | Installed house features and contract stay/exclusion items listed so conveyance can be confirmed; not assumed to be part of the cleanout |
 
-Built-in cabinets, bookcases, blinds, the water heater, the rear deck and paver patio, planted vegetation, and similar fixtures are called out separately. The wall-mounted TV, the LG washer/dryer, the Tesla Wall Connector, and the rear-deck gas grill are called out because they need an explicit stay-or-remove decision.
+Built-in cabinets, bookcases, blinds, the water heater, the rear deck and paver patio, planted vegetation, and similar fixtures are called out separately. The wall-mounted TV, the LG washer/dryer, and the rear-deck gas grill are called out because they need an explicit stay-or-remove decision. The Tesla Wall Connector stays with the house (seller decision December 2, 2026) and should be confirmed in writing with attorney Barbara Canning, because ¶7 does not name it.
 
 ## Disposition legend
 

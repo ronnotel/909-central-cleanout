@@ -145,7 +145,7 @@ Disposition is **TBD** on every row so each line can be marked **gift**, **donat
 | LOT-030 | grouped lot | Potted plants and solar path light at the rear walk | Outdoor/Patio | Rear walk, at the foot of the deck | TBD |
 | LOT-031 | grouped lot | Under-porch scrap and debris | Storage/Misc | Under the painted porch stairs (rear/side walk) | TBD |
 | LOT-032 | grouped lot | Backyard patio loose accessories | Outdoor/Patio | Backyard paver patio | TBD |
-| FIXTURE-007 | fixture / conveyance | Tesla Wall Connector (hardwired in the garage) | Electronics | Garage wall | TBD |
+| FIXTURE-007 | fixture / conveyance | Tesla Wall Connector (hardwired in the garage) | Electronics | Garage wall | keep/conveys |
 | FIXTURE-008 | fixture / conveyance | Exterior hardscape, planted vegetation, and light fixtures | Outdoor/Patio | Rear deck, backyard patio, walks, and yards | TBD |
 | FIXTURE-009 | fixture / conveyance | Possible sprinkler or invisible-fence wiring (confirm) | Outdoor/Patio | Under the porch and yard (not fully visible) | TBD |
 
@@ -1145,7 +1145,7 @@ Disposition is **TBD** on every row so each line can be marked **gift**, **donat
 
 ## Fixtures and conveyance checks
 
-These look like house features, installed equipment, or contract stay/exclusion items. They are listed so conveyance can be confirmed. ¶7 stay-with-the-house items should not be added to the disposal list. The wall-mounted TV and the LG washer/dryer remain itemized in the interior list because they are the most likely appliances to be treated as removable personal property. The Tesla Wall Connector and the rear-deck gas grill are called out because they need an explicit stay-or-remove decision.
+These look like house features, installed equipment, or contract stay/exclusion items. They are listed so conveyance can be confirmed. ¶7 stay-with-the-house items should not be added to the disposal list. The wall-mounted TV and the LG washer/dryer remain itemized in the interior list because they are the most likely appliances to be treated as removable personal property. The rear-deck gas grill is called out because it still needs an explicit stay-or-remove decision. The Tesla Wall Connector stays with the house (seller decision December 2, 2026) and should be confirmed in writing with attorney Barbara Canning, because ¶7 does not name it.
 
 ### FIXTURE-001 — Dining-room chandelier
 
@@ -1206,9 +1206,9 @@ These look like house features, installed equipment, or contract stay/exclusion 
 - **Category:** Electronics
 - **Room:** Garage wall
 - **Photos:** Photo 29, Photo 32
-- **Disposition:** TBD
-- **Description:** White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078).
-- **Notes:** Not named in ¶7 (items that stay) and not named in the contract exclusions the seller may remove. Because it is hardwired, treat this as a conveyance decision: confirm whether it stays with the house or is professionally removed. Do not assume it is a disposal lot.
+- **Disposition:** keep/conveys
+- **Description:** White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078). Seller decision December 2, 2026: this charger stays with the house and is not a disposal item.
+- **Notes:** Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because ¶7 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property.
 
 ### FIXTURE-008 — Exterior hardscape, planted vegetation, and light fixtures
 
@@ -1287,7 +1287,6 @@ Photo numbers follow the order of the [909 Central Cleanout](https://photos.app.
 - **Wood-framed basement bathroom mirror** (Photo 16): The dark wood mirror may be a hung decorative mirror or part of the vanity installation. Confirm before removing it.
 - **Hall rug extent and mattress conditions** (Photo 18, Photo 25, Photo 28): The hallway rug is only visible at the linen-closet door, and mattresses on both upstairs beds were not inspected for stains or type (innerspring vs. foam).
 - **Possible third bicycle in the garage** (Photo 29): A darker bicycle appears to be leaning behind the silver step-through in Photo 29 (ITEM-067). Brand and completeness are not confirmed.
-- **Tesla Wall Connector conveyance** (Photo 29, Photo 32): A hardwired Tesla Wall Connector is installed in the garage and was powered when photographed. It is not named in ¶7 or in the list of exclusions the seller may remove, so it needs an explicit stay-or-remove decision.
 - **Blue line under the porch** (Photo 36): A thin blue line or cable runs through the underside of the porch. It may be irrigation, invisible-fence wire, or something else. Confirm before cutting. Do not disturb neighbor telecom drops.
 - **White wood garage shelves** (Photo 32): The white wood shelving along the garage wall may be built-in. Confirm whether the shelves stay; the contents do not convey.
 - **Outdoor shed and playset not in the new photos**: The contract lets the seller remove an outdoor shed and a playset. Neither is visible in the nine new exterior photos. If they exist elsewhere on the property, they still need a disposition.

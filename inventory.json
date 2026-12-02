@@ -47,6 +47,15 @@
       ],
       "do_not_list": [
         "neighbor telecom drop lines"
+      ],
+      "seller_decisions": [
+        {
+          "date": "2026-12-02",
+          "item": "Tesla Wall Connector(s)",
+          "decision": "stays with the house (conveys); not for disposal",
+          "note": "Confirm in writing with attorney Barbara Canning, because \u00b67 does not name EV chargers.",
+          "catalog_id": "FIXTURE-007"
+        }
       ]
     }
   },
@@ -1333,10 +1342,10 @@
       "name": "Tesla Wall Connector (hardwired in the garage)",
       "category": "Electronics",
       "room": "Garage wall",
-      "description": "White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078).",
+      "description": "White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078). Seller decision December 2, 2026: this charger stays with the house and is not a disposal item.",
       "photos": "Photo 29, Photo 32",
-      "disposition": "TBD",
-      "notes": "Not named in \u00b67 (items that stay) and not named in the contract exclusions the seller may remove. Because it is hardwired, treat this as a conveyance decision: confirm whether it stays with the house or is professionally removed. Do not assume it is a disposal lot."
+      "disposition": "keep/conveys",
+      "notes": "Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because \u00b67 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property."
     },
     {
       "id": "FIXTURE-008",
@@ -1426,11 +1435,6 @@
       "topic": "Possible third bicycle in the garage",
       "detail": "A darker bicycle appears to be leaning behind the silver step-through in Photo 29 (ITEM-067). Brand and completeness are not confirmed.",
       "photos": "Photo 29"
-    },
-    {
-      "topic": "Tesla Wall Connector conveyance",
-      "detail": "A hardwired Tesla Wall Connector is installed in the garage and was powered when photographed. It is not named in \u00b67 or in the list of exclusions the seller may remove, so it needs an explicit stay-or-remove decision.",
-      "photos": "Photo 29, Photo 32"
     },
     {
       "topic": "Blue line under the porch",
