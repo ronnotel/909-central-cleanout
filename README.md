@@ -48,3 +48,7 @@ Every row starts as **TBD**. Use one of these values when a decision is made:
 - **[inventory.json](inventory.json)** — structured data for the same catalog
 
 Each entry has `id`, `section`, `name`, `category`, `room`, `description`, `photos`, `disposition`, and `notes`.
+
+## Helper web app
+
+The interactive lot board lives in **[app/](app/)**. Helpers can browse and filter lots, claim assignments, and log disposition + resolution notes. Catalog rows seed from `inventory.json`; day-to-day assignment and status live in the app database (not hand-edited JSON). See [app/README.md](app/README.md).

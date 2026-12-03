@@ -1,0 +1,131 @@
+import type pg from "pg";
+
+type SqlResult<T> = T[];
+
+type D1Like = {
+  prepare: (query: string) => {
+    bind: (...values: unknown[]) => {
+      all: <T>() => Promise<{ results: T[] }>;
+      run: () => Promise<unknown>;
+    };
+  };
+};
+
+type MemoryRow = Record<string, unknown>;
+
+const memory = {
+  lot_state: new Map<string, MemoryRow>(),
+  lot_events: [] as MemoryRow[],
+  eventSeq: 1,
+};
+
+let pgPool: pg.Pool | undefined;
+
+function toSqlite(text: string): string {
+  return text.replace(/\bnow\(\)/gi, "datetime('now')");
+}
+
+async function getD1(): Promise<D1Like | null> {
+  try {
+    const mod = await import("cloudflare:workers");
+    const env = (mod as { env?: { DB?: D1Like } }).env;
+    return env?.DB ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function getPgPool(): Promise<pg.Pool | null> {
+  const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+  if (!databaseUrl) return null;
+  if (!pgPool) {
+    const pgMod = await import("pg");
+    pgPool = new pgMod.default.Pool({ connectionString: databaseUrl, max: 5 });
+  }
+  return pgPool;
+}
+
+function memorySelectLotState(text: string, params: unknown[]): MemoryRow[] {
+  const rows = [...memory.lot_state.values()];
+  if (/where item_id\s*=\s*\$1/i.test(text)) {
+    const row = memory.lot_state.get(String(params[0]));
+    return row ? [row] : [];
+  }
+  if (/limit 1/i.test(text)) return rows.slice(0, 1);
+  return rows;
+}
+
+function memoryExec(text: string, params: unknown[]): void {
+  const lower = text.toLowerCase();
+  if (lower.includes("insert into lot_state")) {
+    const [
+      item_id,
+      disposition,
+      status,
+      assignee,
+      due_note,
+      resolution_note,
+      updated_at_or_by,
+      maybe_by,
+    ] = params.map(String);
+    const hasExplicitUpdatedAt = params.length >= 8;
+    const next: MemoryRow = {
+      item_id,
+      disposition,
+      status,
+      assignee,
+      due_note,
+      resolution_note,
+      updated_at: hasExplicitUpdatedAt
+        ? updated_at_or_by
+        : new Date().toISOString(),
+      updated_by: hasExplicitUpdatedAt ? maybe_by : updated_at_or_by,
+    };
+    const existing = memory.lot_state.get(item_id);
+    if (lower.includes("on conflict")) {
+      if (existing && lower.includes("do nothing")) return;
+      memory.lot_state.set(item_id, { ...existing, ...next, item_id });
+      return;
+    }
+    memory.lot_state.set(item_id, next);
+    return;
+  }
+  if (lower.includes("insert into lot_events")) {
+    memory.lot_events.push({
+      id: memory.eventSeq++,
+      item_id: String(params[0]),
+      event_type: String(params[1]),
+      detail: String(params[2] ?? ""),
+      actor: String(params[3] ?? ""),
+      created_at: String(params[4] ?? new Date().toISOString()),
+    });
+  }
+}
+
+export async function sql<T = Record<string, unknown>>(
+  text: string,
+  params: unknown[] = [],
+): Promise<SqlResult<T>> {
+  const d1 = await getD1();
+  if (d1) {
+    const stmt = d1.prepare(toSqlite(text)).bind(...params);
+    if (/^\s*(select|with)\b/i.test(text)) {
+      const result = await stmt.all<T>();
+      return result.results ?? [];
+    }
+    await stmt.run();
+    return [] as T[];
+  }
+
+  const pool = await getPgPool();
+  if (pool) {
+    return (await pool.query(text, params)).rows as T[];
+  }
+
+  // Local Node preview without DATABASE_URL / D1.
+  if (/^\s*(select|with)\b/i.test(text)) {
+    return memorySelectLotState(text, params) as T[];
+  }
+  memoryExec(text, params);
+  return [] as T[];
+}
