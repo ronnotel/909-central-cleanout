@@ -1,8 +1,11 @@
-import inventoryData from "../../data/inventory.json";
+import "server-only";
+
+import demoCatalog from "./demo-catalog";
 import { sql } from "./db";
 import type {
   CatalogItem,
   InventoryFile,
+  InventoryMeta,
   LotStateRow,
   LotStatus,
   LotView,
@@ -10,18 +13,132 @@ import type {
 } from "./types";
 import { DISPOSITIONS, STATUSES } from "./types";
 
-const CLOSING_DATE = "2027-01-04";
-const ALBUM_URL = "https://photos.app.goo.gl/79kGnbZpB2TvTss19";
+const FALLBACK_CLOSING = "2027-01-04";
+const FALLBACK_ALBUM = "https://photos.app.goo.gl/79kGnbZpB2TvTss19";
 
-const inventory = inventoryData as InventoryFile;
+let cachedInventory: InventoryFile | null = null;
 let seeded = false;
 
+type CatalogRow = {
+  id: string;
+  section: string;
+  name: string;
+  category: string;
+  room: string;
+  description: string;
+  photos: string;
+  seed_disposition: string;
+  notes: string;
+};
+
+async function writeInventoryToDb(inventory: InventoryFile): Promise<void> {
+  for (const item of inventory.items) {
+    await sql(
+      `insert into catalog_items
+        (id, section, name, category, room, description, photos, seed_disposition, notes)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+       on conflict (id) do update set
+         section = excluded.section,
+         name = excluded.name,
+         category = excluded.category,
+         room = excluded.room,
+         description = excluded.description,
+         photos = excluded.photos,
+         seed_disposition = excluded.seed_disposition,
+         notes = excluded.notes`,
+      [
+        item.id,
+        item.section,
+        item.name,
+        item.category,
+        item.room,
+        item.description,
+        item.photos,
+        item.disposition || "TBD",
+        item.notes,
+      ],
+    );
+  }
+
+  const metaPairs: [string, string][] = [
+    ["meta_json", JSON.stringify(inventory.meta)],
+    ["album_url", inventory.meta.album_url || FALLBACK_ALBUM],
+    ["closing_date", FALLBACK_CLOSING],
+  ];
+  for (const [key, value] of metaPairs) {
+    await sql(
+      `insert into catalog_meta (key, value) values ($1, $2)
+       on conflict (key) do update set value = excluded.value`,
+      [key, value],
+    );
+  }
+
+  await sql(`delete from closer_look`);
+  for (const row of inventory.needs_closer_look ?? []) {
+    await sql(
+      `insert into closer_look (topic, detail, photos) values ($1, $2, $3)`,
+      [row.topic, row.detail, row.photos || ""],
+    );
+  }
+}
+
+async function readInventoryFromDb(): Promise<InventoryFile | null> {
+  const items = await sql<CatalogRow>(
+    `select id, section, name, category, room, description, photos, seed_disposition, notes
+     from catalog_items order by id`,
+  );
+  if (items.length === 0) return null;
+
+  const metaRows = await sql<{ key: string; value: string }>(
+    `select key, value from catalog_meta`,
+  );
+  const metaMap = Object.fromEntries(metaRows.map((r) => [r.key, r.value]));
+  let meta: InventoryMeta;
+  try {
+    meta = JSON.parse(metaMap.meta_json || "{}") as InventoryMeta;
+  } catch {
+    meta = demoCatalog.meta;
+  }
+  if (!meta.album_url) meta.album_url = metaMap.album_url || FALLBACK_ALBUM;
+
+  const closer = await sql<{ topic: string; detail: string; photos: string }>(
+    `select topic, detail, photos from closer_look order by id`,
+  );
+
+  return {
+    meta,
+    items: items.map((row) => ({
+      id: row.id,
+      section: row.section,
+      name: row.name,
+      category: row.category,
+      room: row.room,
+      description: row.description,
+      photos: row.photos,
+      disposition: row.seed_disposition,
+      notes: row.notes,
+    })),
+    needs_closer_look: closer,
+  };
+}
+
+async function ensureCatalog(): Promise<InventoryFile> {
+  if (cachedInventory) return cachedInventory;
+  let inventory = await readInventoryFromDb();
+  if (!inventory) {
+    await writeInventoryToDb(demoCatalog);
+    inventory = demoCatalog;
+  }
+  cachedInventory = inventory;
+  return inventory;
+}
+
 export function getAlbumUrl(): string {
-  return inventory.meta?.album_url || ALBUM_URL;
+  return cachedInventory?.meta.album_url || FALLBACK_ALBUM;
 }
 
 export function getClosingDate(): string {
-  return CLOSING_DATE;
+  return FALLBACK_CLOSING;
 }
 
 function parsePhotos(photos: string): string[] {
@@ -38,35 +155,20 @@ function normalizeStatus(value: string): LotStatus {
   return "open";
 }
 
-async function ensureSeeded(): Promise<void> {
+async function ensureLotState(inventory: InventoryFile): Promise<void> {
   if (seeded) return;
-  const existing = await sql<{ item_id: string }>(
-    "select item_id from lot_state limit 1",
-  );
-  if (existing.length === 0) {
-    for (const item of inventory.items) {
-      const status =
-        item.disposition === "keep/conveys" && item.section.includes("fixture")
-          ? "done"
-          : "open";
-      await sql(
-        `insert into lot_state
-          (item_id, disposition, status, assignee, due_note, resolution_note, updated_by)
-         values ($1, $2, $3, '', '', '', 'seed')
-         on conflict (item_id) do nothing`,
-        [item.id, item.disposition || "TBD", status],
-      );
-    }
-  } else {
-    for (const item of inventory.items) {
-      await sql(
-        `insert into lot_state
-          (item_id, disposition, status, assignee, due_note, resolution_note, updated_by)
-         values ($1, $2, 'open', '', '', '', 'seed')
-         on conflict (item_id) do nothing`,
-        [item.id, item.disposition || "TBD"],
-      );
-    }
+  for (const item of inventory.items) {
+    const status =
+      item.disposition === "keep/conveys" && item.section.includes("fixture")
+        ? "done"
+        : "open";
+    await sql(
+      `insert into lot_state
+        (item_id, disposition, status, assignee, due_note, resolution_note, updated_by)
+       values ($1, $2, $3, '', '', '', 'seed')
+       on conflict (item_id) do nothing`,
+      [item.id, item.disposition || "TBD", status],
+    );
   }
   seeded = true;
 }
@@ -102,7 +204,8 @@ export async function listLots(filters: {
   sections: string[];
   assignees: string[];
 }> {
-  await ensureSeeded();
+  const inventory = await ensureCatalog();
+  await ensureLotState(inventory);
   const states = await sql<LotStateRow>("select * from lot_state");
   const byId = new Map(states.map((s) => [s.item_id, s]));
   let lots = inventory.items.map((item) => mergeLot(item, byId.get(item.id)));
@@ -152,18 +255,21 @@ export async function listLots(filters: {
   const allMerged = inventory.items.map((item) =>
     mergeLot(item, byId.get(item.id)),
   );
-  const rooms = [...new Set(allMerged.map((l) => l.room))].sort();
-  const categories = [...new Set(allMerged.map((l) => l.category))].sort();
-  const sections = [...new Set(allMerged.map((l) => l.section))].sort();
-  const assignees = [
-    ...new Set(allMerged.map((l) => l.assignee).filter(Boolean)),
-  ].sort();
-
-  return { lots, meta: inventory.meta, rooms, categories, sections, assignees };
+  return {
+    lots,
+    meta: inventory.meta,
+    rooms: [...new Set(allMerged.map((l) => l.room))].sort(),
+    categories: [...new Set(allMerged.map((l) => l.category))].sort(),
+    sections: [...new Set(allMerged.map((l) => l.section))].sort(),
+    assignees: [
+      ...new Set(allMerged.map((l) => l.assignee).filter(Boolean)),
+    ].sort(),
+  };
 }
 
 export async function getLot(id: string): Promise<LotView | null> {
-  await ensureSeeded();
+  const inventory = await ensureCatalog();
+  await ensureLotState(inventory);
   const item = inventory.items.find((i) => i.id === id);
   if (!item) return null;
   const rows = await sql<LotStateRow>(
@@ -184,7 +290,6 @@ export async function updateLot(
     actor: string;
   },
 ): Promise<LotView | null> {
-  await ensureSeeded();
   const current = await getLot(id);
   if (!current) return null;
 
@@ -224,7 +329,16 @@ export async function updateLot(
        resolution_note = excluded.resolution_note,
        updated_at = excluded.updated_at,
        updated_by = excluded.updated_by`,
-    [id, disposition, status, assignee, dueNote, resolutionNote, updatedAt, actor],
+    [
+      id,
+      disposition,
+      status,
+      assignee,
+      dueNote,
+      resolutionNote,
+      updatedAt,
+      actor,
+    ],
   );
 
   const changes: string[] = [];
@@ -249,7 +363,8 @@ export async function updateLot(
 }
 
 export async function getProgress(): Promise<ProgressStats> {
-  await ensureSeeded();
+  const inventory = await ensureCatalog();
+  await ensureLotState(inventory);
   const states = await sql<LotStateRow>("select * from lot_state");
   const byId = new Map(states.map((s) => [s.item_id, s]));
   const lots = inventory.items.map((item) => mergeLot(item, byId.get(item.id)));
@@ -269,11 +384,10 @@ export async function getProgress(): Promise<ProgressStats> {
     if (lot.assignee) assigned += 1;
   }
 
-  const closing = new Date(`${CLOSING_DATE}T23:59:59-06:00`);
-  const now = new Date();
+  const closing = new Date(`${FALLBACK_CLOSING}T23:59:59-06:00`);
   const daysRemaining = Math.max(
     0,
-    Math.ceil((closing.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)),
+    Math.ceil((closing.getTime() - Date.now()) / (1000 * 60 * 60 * 24)),
   );
 
   return {
@@ -281,11 +395,12 @@ export async function getProgress(): Promise<ProgressStats> {
     byStatus,
     byDisposition,
     assigned,
-    closingDate: CLOSING_DATE,
+    closingDate: FALLBACK_CLOSING,
     daysRemaining,
   };
 }
 
 export async function getCloserLook() {
+  const inventory = await ensureCatalog();
   return inventory.needs_closer_look ?? [];
 }

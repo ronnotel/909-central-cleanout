@@ -16,8 +16,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: "909 Central Cleanout",
-  description:
-    "Shared board for clearing 909 Central Ave before the January 4, 2027 closing.",
+  description: "Shared board for household cleanout lots, assignments, and resolutions.",
 };
 
 export default function RootLayout({

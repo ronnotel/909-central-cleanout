@@ -51,4 +51,4 @@ Each entry has `id`, `section`, `name`, `category`, `room`, `description`, `phot
 
 ## Helper web app
 
-The interactive lot board lives in **[app/](app/)**. Helpers can browse and filter lots, claim assignments, and log disposition + resolution notes. Catalog rows seed from `inventory.json`; day-to-day assignment and status live in the app database (not hand-edited JSON). See [app/README.md](app/README.md).
+The interactive lot board lives in **[app/](app/)**. Helpers can browse and filter lots, claim assignments, and log disposition + resolution notes. Catalog rows seed from a server-only module (repo `inventory.json` remains the editable source outside the publish folder); day-to-day assignment and status live in the app database. See [app/README.md](app/README.md) and [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).

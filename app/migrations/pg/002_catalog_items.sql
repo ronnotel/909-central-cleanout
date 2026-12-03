@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS catalog_items (
+  id TEXT PRIMARY KEY,
+  section TEXT NOT NULL,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  room TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  photos TEXT NOT NULL DEFAULT '',
+  seed_disposition TEXT NOT NULL DEFAULT 'TBD',
+  notes TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS catalog_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS closer_look (
+  id BIGSERIAL PRIMARY KEY,
+  topic TEXT NOT NULL,
+  detail TEXT NOT NULL DEFAULT '',
+  photos TEXT NOT NULL DEFAULT ''
+);

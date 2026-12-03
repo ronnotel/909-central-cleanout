@@ -3,6 +3,7 @@
 import { useDeferredValue, useEffect, useMemo, useState, startTransition } from "react";
 import type { LotView, ProgressStats } from "@/lib/types";
 import { DISPOSITIONS, STATUSES } from "@/lib/types";
+import { photoSrc } from "@/lib/photos";
 
 type AuthState = {
   authenticated: boolean;
@@ -270,10 +271,12 @@ export default function CleanoutApp() {
       <header className="animate-rise mb-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <p className="mb-2 text-sm uppercase tracking-[0.18em] text-[var(--mist)]">
-            909 Central Ave · Wilmette
+            {data?.meta.property || "Cleanout board"}
           </p>
           <h1 className="brand-mark text-4xl leading-[1.05] text-[var(--ink)] sm:text-5xl">
-            909 Central Cleanout
+            {data?.meta.title?.includes("Sample")
+              ? "Cleanout preview"
+              : "909 Central Cleanout"}
           </h1>
           <p className="mt-3 max-w-xl text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">
             Browse lots, claim what you can move, and log gift / donate / sell / haul
@@ -483,25 +486,67 @@ export default function CleanoutApp() {
               ) : null}
 
               <div>
-                <p className="mb-2 text-sm font-medium">Photos</p>
-                <div className="flex flex-wrap gap-2">
-                  {selected.photoList.length ? (
-                    selected.photoList.map((p) => (
-                      <a
-                        key={p}
-                        className="rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 text-sm hover:border-[var(--leaf)]"
-                        href={albumUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="Opens the shared Google Photos album"
-                      >
-                        {p}
-                      </a>
-                    ))
-                  ) : (
-                    <span className="text-sm text-[var(--ink-soft)]">No photo numbers listed</span>
-                  )}
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <p className="text-sm font-medium">Photos</p>
+                  {albumUrl ? (
+                    <a
+                      className="text-xs text-[var(--mist)] underline-offset-2 hover:underline"
+                      href={albumUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Full album
+                    </a>
+                  ) : null}
                 </div>
+                {selected.photoList.length ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    {selected.photoList.map((p, index) => {
+                      const src = photoSrc(p);
+                      const featured = index === 0 && selected.photoList.length > 1;
+                      if (!src) {
+                        return (
+                          <a
+                            key={p}
+                            className="rounded-xl border border-[var(--line)] bg-white/70 px-3 py-2 text-sm"
+                            href={albumUrl || undefined}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {p}
+                          </a>
+                        );
+                      }
+                      return (
+                        <a
+                          key={p}
+                          href={src}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`group block overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf)] ${
+                            featured ? "col-span-2" : ""
+                          }`}
+                          title={`${p} — open larger`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={src}
+                            alt={`${selected.name} — ${p}`}
+                            loading="lazy"
+                            className={`w-full object-cover transition duration-300 group-hover:scale-[1.02] ${
+                              featured ? "aspect-[16/10]" : "aspect-[4/3]"
+                            }`}
+                          />
+                          <span className="block px-2 py-1.5 text-xs text-[var(--ink-soft)]">
+                            {p}
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <span className="text-sm text-[var(--ink-soft)]">No photo numbers listed</span>
+                )}
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">

@@ -31,8 +31,14 @@ export type InventoryMeta = {
   album_title: string;
   album_url: string;
   photos_in_album: number;
+  videos_in_album?: number;
+  captions_in_album?: number;
+  photos_taken?: string;
+  threshold?: string;
   disposition_values: string[];
   counts: Record<string, number>;
+  contract_notes?: Record<string, unknown>;
+  [key: string]: unknown;
 };
 
 export type InventoryFile = {

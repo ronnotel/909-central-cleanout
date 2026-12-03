@@ -8,6 +8,15 @@ import {
   usingSampleAccessCode,
   verifyAccessCode,
 } from "@/lib/auth";
+import { rateLimit } from "@/lib/rate-limit";
+
+function clientKey(request: Request): string {
+  return (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown"
+  );
+}
 
 export async function GET(request: Request) {
   const viewer = await cursorViewer(request);
@@ -36,6 +45,21 @@ export async function POST(request: Request) {
       mode: viewer.mode === "local-sim" ? "local-sim" : "cursor",
     });
   }
+
+  const limited = rateLimit(`auth:${clientKey(request)}`, {
+    limit: 8,
+    windowMs: 60_000,
+  });
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many attempts. Try again shortly." },
+      {
+        status: 429,
+        headers: { "retry-after": String(limited.retryAfterSec) },
+      },
+    );
+  }
+
   if (!accessCodeConfigured()) {
     return NextResponse.json(
       { error: "Access code is not configured" },
