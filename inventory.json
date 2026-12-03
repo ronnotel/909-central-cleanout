@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "909 Central Ave \u2014 Cleanout inventory",
+    "title": "909 Central Ave — Cleanout inventory",
     "property": "909 Central Ave, Wilmette, IL",
     "purpose": "Catalog of remaining household items to gift, donate, sell, or haul before the January 4, 2027 closing.",
     "album_title": "909 Central Cleanout",
@@ -8,14 +8,15 @@
     "photos_in_album": 37,
     "videos_in_album": 0,
     "captions_in_album": 0,
-    "photos_taken": "Interior photos: Friday, November 27, 2026, starting about 9:10 AM America/Chicago. Exterior photos (Photo 29\u2013Photo 37): Wednesday, December 2, 2026, about 3:44\u20133:46 PM America/Chicago.",
-    "threshold": "Items with an estimated individual resale or replacement value under about $25\u2013$50 are grouped into lots by room or category. Furniture, appliances, electronics, fitness equipment, instruments, notable art or decor, bikes, ladders, and major tools or yard equipment are itemized even when used condition may limit price. Built-in fixtures and items that stay under the as-is contract (\u00b67) are listed in a separate section so conveyance can be confirmed; they are not assumed to be part of the cleanout. Contract exclusions the seller may remove (sprinkler system, security system, outdoor shed, playset, attached gas grill, and invisible fence) are itemized or flagged when visible; they are not treated as automatic stay-with-the-house items.",
+    "photos_taken": "Interior photos: Friday, November 27, 2026, starting about 9:10 AM America/Chicago. Exterior photos (Photo 29–Photo 37): Wednesday, December 2, 2026, about 3:44–3:46 PM America/Chicago.",
+    "threshold": "Items with an estimated individual resale or replacement value under about $25–$50 are grouped into lots by room or category. Furniture, appliances, electronics, fitness equipment, instruments, notable art or decor, bikes, ladders, and major tools or yard equipment are itemized even when used condition may limit price. Built-in fixtures and items that stay under the as-is contract (¶7) are listed in a separate section so conveyance can be confirmed; they are not assumed to be part of the cleanout. Contract exclusions the seller may remove (sprinkler system, security system, outdoor shed, playset, attached gas grill, and invisible fence) are itemized or flagged when visible; they are not treated as automatic stay-with-the-house items.",
     "disposition_values": [
       "gift",
       "donate",
       "sell",
       "haul",
-      "keep/conveys",
+      "keep",
+      "convey",
       "TBD"
     ],
     "counts": {
@@ -53,7 +54,7 @@
           "date": "2026-12-02",
           "item": "Tesla Wall Connector(s)",
           "decision": "stays with the house (conveys); not for disposal",
-          "note": "Confirm in writing with attorney Barbara Canning, because \u00b67 does not name EV chargers.",
+          "note": "Confirm in writing with attorney Barbara Canning, because ¶7 does not name EV chargers.",
           "catalog_id": "FIXTURE-007"
         }
       ]
@@ -168,7 +169,7 @@
       "description": "Large black flat-screen television mounted above the fireplace mantel. Brand and size not readable in the photo.",
       "photos": "Photo 04",
       "disposition": "TBD",
-      "notes": "Confirm whether it conveys with the house. If it goes, sell or haul; patch/paint the mount holes. Do not leave mounting hardware if the TV is removed. Confirm conveyance \u2014 TVs are often negotiated in the contract."
+      "notes": "Confirm whether it conveys with the house. If it goes, sell or haul; patch/paint the mount holes. Do not leave mounting hardware if the TV is removed. Confirm conveyance — TVs are often negotiated in the contract."
     },
     {
       "id": "LOT-001",
@@ -179,7 +180,7 @@
       "description": "Navy throw blanket, round blue pillow, striped beige throw, books and a boxed game on the coffee table, tissue boxes, and a black bag/case left on one accent chair.",
       "photos": "Photo 01, Photo 04",
       "disposition": "TBD",
-      "notes": "Mostly donate or discard. Check the black bag before hauling \u2014 it may hold something of value. Throws/pillows can go with the sofa if it is donated as a set."
+      "notes": "Mostly donate or discard. Check the black bag before hauling — it may hold something of value. Throws/pillows can go with the sofa if it is donated as a set."
     },
     {
       "id": "LOT-002",
@@ -355,7 +356,7 @@
       "description": "HP white-and-black multifunction printer with an ADF/scanner lid and control screen, sitting on a small stand near the window. Appears to be a color LaserJet or OfficeJet MFP.",
       "photos": "Photo 08",
       "disposition": "TBD",
-      "notes": "Sell or donate if it works; otherwise e-waste. Remove any remaining paper and ink/toner, and wipe the device \u2014 printers can hold document images."
+      "notes": "Sell or donate if it works; otherwise e-waste. Remove any remaining paper and ink/toner, and wipe the device — printers can hold document images."
     },
     {
       "id": "ITEM-023",
@@ -399,7 +400,7 @@
       "description": "Open cardboard boxes (including an REI Co-op box), a black plastic crate on a clear bin, a roll of white packing paper or similar, bubble wrap and foam stacks, a green reusable bag, a blue logo tote, stuffed animals (teal plush and a lion), a blue detergent bottle, a green spray bottle, mesh pencil cups and office supplies, a small tool handful (screwdrivers, pliers), yellow plastic strips, a brown REI paper bag, a small electronics box, a Reynolds Wrap box, a green-and-white serving bowl, a clear chair mat, and a trash can with liner. Also stacked packing foam, blankets, and a white bag of packing material along the left wall.",
       "photos": "Photo 08, Photo 09",
       "disposition": "TBD",
-      "notes": "Use packing materials for the move, then recycle. Stuffed animals and the tote: gift or donate. Tools can go to a tools lot or donate. Trash the open/used consumables. Check boxes before hauling \u2014 contents are not fully visible."
+      "notes": "Use packing materials for the move, then recycle. Stuffed animals and the tote: gift or donate. Tools can go to a tools lot or donate. Trash the open/used consumables. Check boxes before hauling — contents are not fully visible."
     },
     {
       "id": "ITEM-026",
@@ -454,7 +455,7 @@
       "description": "White LG front-load washing machine, left unit of the side-by-side pair (detergent drawer visible). Appears clean and relatively recent. The laundry room has a matching LG washer and dryer pair.",
       "photos": "Photo 12",
       "disposition": "TBD",
-      "notes": "Confirm whether the pair conveys with the house. If not, it is a strong sell or take candidate. Bulky; needs a proper appliance move and hose disconnect. Confirm conveyance \u2014 often included in a sale, but not automatic."
+      "notes": "Confirm whether the pair conveys with the house. If not, it is a strong sell or take candidate. Bulky; needs a proper appliance move and hose disconnect. Confirm conveyance — often included in a sale, but not automatic."
     },
     {
       "id": "ITEM-029",
@@ -506,7 +507,7 @@
       "name": "Schwinn elliptical trainer",
       "category": "Fitness/Sports",
       "room": "Basement rec room",
-      "description": "Schwinn elliptical (name in red script on the console), silver-and-black frame, moving handlebars, on a long black exercise mat. Console bezel shows some scuffs at the corners. A tall pale column-like object stands behind it (possible fan, heater, or cover \u2014 see unclear list).",
+      "description": "Schwinn elliptical (name in red script on the console), silver-and-black frame, moving handlebars, on a long black exercise mat. Console bezel shows some scuffs at the corners. A tall pale column-like object stands behind it (possible fan, heater, or cover — see unclear list).",
       "photos": "Photo 13, Photo 14",
       "disposition": "TBD",
       "notes": "Sellable used if it powers on; otherwise haul (heavy). Include the mat. Test before listing. Needs two people or an equipment dolly to get upstairs."
@@ -550,7 +551,7 @@
       "name": "Basement rec-room miscellaneous",
       "category": "Storage/Misc",
       "room": "Basement rec room and adjoining hall",
-      "description": "Mint/teal plastic storage bin with a black crate or lid on top, small boxes on the sofa, an ironing board leaning by the closet doors, a wicker basket on a white built-in shelf, and white storage cubes plus a bin in the hallway. A dark object near the closet doors may be a second vacuum or part of the elliptical \u2014 see unclear list. Built-in shelves and closet doors stay.",
+      "description": "Mint/teal plastic storage bin with a black crate or lid on top, small boxes on the sofa, an ironing board leaning by the closet doors, a wicker basket on a white built-in shelf, and white storage cubes plus a bin in the hallway. A dark object near the closet doors may be a second vacuum or part of the elliptical — see unclear list. Built-in shelves and closet doors stay.",
       "photos": "Photo 13, Photo 14",
       "disposition": "TBD",
       "notes": "Empty bins and sort. Ironing board: donate or haul. Confirm the dark object before the haul day."
@@ -586,7 +587,7 @@
       "description": "Black duffel/sports bags on the top shelf, stuff sacks or sleeping bags, a black lantern, a blue foam roller, camouflage netting or leafy garland, a burgundy berry wreath/arrangement, several clear plastic bins, a stack of shallow clear drawers, decorative tins, a grey cushion, small bottles, and the empty bean-bag sofa carton. Wire shelving appears built-in and should stay.",
       "photos": "Photo 15",
       "disposition": "TBD",
-      "notes": "Sleeping bags, lantern, and duffels: donate or take. Foam roller and wreath: donate or haul. Recycle the empty carton. Open bins and sort before a pickup \u2014 contents are only partly visible."
+      "notes": "Sleeping bags, lantern, and duffels: donate or take. Foam roller and wreath: donate or haul. Recycle the empty carton. Open bins and sort before a pickup — contents are only partly visible."
     },
     {
       "id": "ITEM-038",
@@ -828,7 +829,7 @@
       "description": "Grey camera-style sling bag, a red-and-white Canon box, stacked plastic containers, folders, wooden hangers, gift-wrap rolls and shopping bags, black bags/backpacks on the closet floor, a clear plastic bin on the den floor, a small beige rug or mat under the desk, and a board leaning on the right. Built-in closet shelving stays.",
       "photos": "Photo 23, Photo 24",
       "disposition": "TBD",
-      "notes": "Open the Canon box and camera bag \u2014 they may hold a camera, ink, or empty packaging. Gift wrap: donate or toss. Recycle boxes. Built-in closet stays."
+      "notes": "Open the Canon box and camera bag — they may hold a camera, ink, or empty packaging. Gift wrap: donate or toss. Recycle boxes. Built-in closet stays."
     },
     {
       "id": "ITEM-053",
@@ -883,7 +884,7 @@
       "description": "White upholstered cube/ottoman with a chevron or zigzag texture, used as a seat or storage near the windows. Two wicker baskets sit beside it.",
       "photos": "Photo 25, Photo 26",
       "disposition": "TBD",
-      "notes": "Donate or sell. Open it \u2014 these often hold linens or odds and ends."
+      "notes": "Donate or sell. Open it — these often hold linens or odds and ends."
     },
     {
       "id": "ITEM-058",
@@ -894,7 +895,7 @@
       "description": "Black-framed typographic or lyric-style print with a crown motif and the word 'FOR' (or similar), hanging on the long wall.",
       "photos": "Photo 26",
       "disposition": "TBD",
-      "notes": "Gift, keep, or donate. Personal/graphic style \u2014 probably not a general-sale highlight."
+      "notes": "Gift, keep, or donate. Personal/graphic style — probably not a general-sale highlight."
     },
     {
       "id": "ITEM-059",
@@ -916,7 +917,7 @@
       "description": "Low white bookcase or cube unit packed with paperbacks, graphic novels, or similar, plus a black magazine file on the floor that appears to hold magazines, albums, or records.",
       "photos": "Photo 26",
       "disposition": "TBD",
-      "notes": "Decide on the books/media as one lot (gift, sell, or donate). The case can be sold or donated empty. Flip through the file \u2014 if those are records, they are worth sorting, not hauling."
+      "notes": "Decide on the books/media as one lot (gift, sell, or donate). The case can be sold or donated empty. Flip through the file — if those are records, they are worth sorting, not hauling."
     },
     {
       "id": "ITEM-061",
@@ -1070,7 +1071,7 @@
       "description": "Water heater in the utility room; kitchen, pantry, laundry, and bathroom cabinets and vanities; living-room built-in bookcases; closet and linen wire shelving; cellular/honeycomb blinds in several rooms; bathroom fixtures and glass showers; laundry hanging rod and utility sink. These are house features, not cleanout items, unless a specific piece is planned for removal.",
       "photos": "Photo 04, Photo 10, Photo 11, Photo 12, Photo 16, Photo 17, Photo 18, Photo 19, Photo 22, Photo 28",
       "disposition": "TBD",
-      "notes": "Leave in place unless a listed exclusion or a specific removal plan says otherwise. Standard fixtures \u2014 assumed to stay."
+      "notes": "Leave in place unless a listed exclusion or a specific removal plan says otherwise. Standard fixtures — assumed to stay."
     },
     {
       "id": "ITEM-065",
@@ -1213,7 +1214,7 @@
       "description": "Stainless-and-gray gas grill with the lid closed, standing on the rear deck beside the sliding door and railing. Appears to be a typical cart-style gas grill and is the attached/outdoor gas grill described as a contract exclusion that the seller may remove.",
       "photos": "Photo 34",
       "disposition": "TBD",
-      "notes": "Contract exclusion: the seller may remove this. Suggested options are take, sell, or haul \u2014 not assumed to convey. Confirm hookup and whether a tank or hard line is involved before disconnecting. The deck itself stays."
+      "notes": "Contract exclusion: the seller may remove this. Suggested options are take, sell, or haul — not assumed to convey. Confirm hookup and whether a tank or hard line is involved before disconnecting. The deck itself stays."
     },
     {
       "id": "ITEM-078",
@@ -1221,7 +1222,7 @@
       "name": "UniFi access point (garage)",
       "category": "Electronics",
       "room": "Garage, on the wall near the EV charger",
-      "description": "White Ubiquiti UniFi wireless access point mounted on the garage wall beside the Tesla Wall Connector, with a visible 'U' logo. This is removable network equipment, not a house fixture under \u00b67.",
+      "description": "White Ubiquiti UniFi wireless access point mounted on the garage wall beside the Tesla Wall Connector, with a visible 'U' logo. This is removable network equipment, not a house fixture under ¶7.",
       "photos": "Photo 32",
       "disposition": "TBD",
       "notes": "Take or remove and factory-reset with the rest of the 909 network gear. Do not leave it configured for a new occupant unless that is a deliberate handoff. Not the same item as the Tesla charger."
@@ -1246,7 +1247,7 @@
       "description": "Kobalt hard case, a gray Craftsman toolbox, a silver toolbox, an orange Black+Decker-style leaf blower on the top shelf, a green/gray compact power tool (jigsaw or similar), plus brushes, gloves, and other small hand tools on the shelves.",
       "photos": "Photo 31",
       "disposition": "TBD",
-      "notes": "Open the cases before a pickup \u2014 they may hold more valuable tools. Sell or donate useful tools; haul empties and broken pieces. The shelving itself is LOT-025."
+      "notes": "Open the cases before a pickup — they may hold more valuable tools. Sell or donate useful tools; haul empties and broken pieces. The shelving itself is LOT-025."
     },
     {
       "id": "LOT-025",
@@ -1268,7 +1269,7 @@
       "description": "Motor-oil and other automotive bottles, a red plastic gas can, a small green fuel or propane canister, spray bottles, a grass-seed bag, Scotts-style lawn fertilizer bags (including a 'Step' bag), white jugs, a bag of ice melt or similar, paper towels, and coiled orange extension cords on the window-side rack.",
       "photos": "Photo 32",
       "disposition": "TBD",
-      "notes": "Do not leave open fuel or chemicals at turnover. Take usable product, or dispose of it properly \u2014 this is not a standard donate/haul pile. Extension cords can be donated or sold with the tool lot."
+      "notes": "Do not leave open fuel or chemicals at turnover. Take usable product, or dispose of it properly — this is not a standard donate/haul pile. Extension cords can be donated or sold with the tool lot."
     },
     {
       "id": "LOT-027",
@@ -1320,7 +1321,7 @@
       "name": "Under-porch scrap and debris",
       "category": "Storage/Misc",
       "room": "Under the painted porch stairs (rear/side walk)",
-      "description": "Loose scrap under the porch: leftover bricks and broken masonry, scrap wood, a terracotta pot fragment, and other debris in the leaves. Installed concrete walks, porch structure, and in-place brick are hardscape and stay. A thin blue line or cable is also visible under the porch (see fixtures/closer look \u2014 do not treat it as a neighbor telecom drop).",
+      "description": "Loose scrap under the porch: leftover bricks and broken masonry, scrap wood, a terracotta pot fragment, and other debris in the leaves. Installed concrete walks, porch structure, and in-place brick are hardscape and stay. A thin blue line or cable is also visible under the porch (see fixtures/closer look — do not treat it as a neighbor telecom drop).",
       "photos": "Photo 36",
       "disposition": "TBD",
       "notes": "Haul the loose debris so the porch underside is left reasonably clean. Do not pull installed walks or structure. Confirm what the blue line is before cutting it."
@@ -1344,8 +1345,8 @@
       "room": "Garage wall",
       "description": "White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078). Seller decision December 2, 2026: this charger stays with the house and is not a disposal item.",
       "photos": "Photo 29, Photo 32",
-      "disposition": "keep/conveys",
-      "notes": "Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because \u00b67 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property."
+      "disposition": "convey",
+      "notes": "Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because ¶7 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property."
     },
     {
       "id": "FIXTURE-008",
@@ -1353,10 +1354,10 @@
       "name": "Exterior hardscape, planted vegetation, and light fixtures",
       "category": "Outdoor/Patio",
       "room": "Rear deck, backyard patio, walks, and yards",
-      "description": "Items that stay with the house under the as-is contract and \u00b67, as seen in the new exterior photos: the rear wood deck, stairs, railings, and lattice; the paver patio; the built-in masonry block fire pit; wooden raised garden beds; fences; concrete walks and steps; in-ground planted trees, shrubs, and hedges; and installed exterior light fixtures (eave floods and a porch coach light). Storms and screens, the video doorbell, the garage door opener and remotes, and the sump pump also stay under \u00b67 even though they are not the subject of these new photos. An outdoor shed and a playset are contract exclusions the seller may remove, but neither is visible in the new photos.",
+      "description": "Items that stay with the house under the as-is contract and ¶7, as seen in the new exterior photos: the rear wood deck, stairs, railings, and lattice; the paver patio; the built-in masonry block fire pit; wooden raised garden beds; fences; concrete walks and steps; in-ground planted trees, shrubs, and hedges; and installed exterior light fixtures (eave floods and a porch coach light). Storms and screens, the video doorbell, the garage door opener and remotes, and the sump pump also stay under ¶7 even though they are not the subject of these new photos. An outdoor shed and a playset are contract exclusions the seller may remove, but neither is visible in the new photos.",
       "photos": "Photo 33, Photo 34, Photo 35, Photo 36, Photo 37",
       "disposition": "TBD",
-      "notes": "Keep/conveys. Do not add these to gift/donate/sell/haul lots. Loose patio furniture, the portable fire bowl, the deck grill, potted plants, and debris are listed separately as personal property."
+      "notes": "Convey. Do not add these to gift/donate/sell/haul lots. Loose patio furniture, the portable fire bowl, the deck grill, potted plants, and debris are listed separately as personal property."
     },
     {
       "id": "FIXTURE-009",
@@ -1383,7 +1384,7 @@
     },
     {
       "topic": "Canon box and camera bag",
-      "detail": "The den closet has a Canon carton and a grey camera-style bag (LOT-018). Contents were not visible \u2014 could be a camera, accessories, ink, or empty packaging.",
+      "detail": "The den closet has a Canon carton and a grey camera-style bag (LOT-018). Contents were not visible — could be a camera, accessories, ink, or empty packaging.",
       "photos": "Photo 24"
     },
     {

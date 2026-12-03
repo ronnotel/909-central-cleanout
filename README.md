@@ -1,6 +1,6 @@
 # 909 Central Cleanout
 
-Household item disposal catalog for **909 Central Ave, Wilmette, IL**, to be cleared before the **January 4, 2027** closing. The sale is **as-is**. Each item or lot will be marked **gift**, **donate**, **sell**, or **haul** (or **keep/conveys** for things that may stay with the house).
+Household item disposal catalog for **909 Central Ave, Wilmette, IL**, to be cleared before the **January 4, 2027** closing. The sale is **as-is**. Each item or lot will be marked **gift**, **donate**, **sell**, or **haul** (or **convey** for things that stay with the house, **keep** for things the seller moves to storage).
 
 ## Photo album
 
@@ -38,7 +38,8 @@ Every row starts as **TBD**. Use one of these values when a decision is made:
 | `donate` | Give to a charity or reuse organization |
 | `sell` | List or sell |
 | `haul` | Remove as waste or junk pickup |
-| `keep/conveys` | Keep, take to the new home, or leave because it conveys with the house |
+| `keep` | Seller keeps and moves to separate storage (for example, wedding china) |
+| `convey` | Stays with the house / sale |
 | `TBD` | Not yet decided |
 
 ## Catalog files

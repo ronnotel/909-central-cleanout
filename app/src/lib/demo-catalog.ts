@@ -15,7 +15,7 @@ const demoCatalog: InventoryFile = {
     album_title: "Sample album",
     album_url: "https://photos.app.goo.gl/79kGnbZpB2TvTss19",
     photos_in_album: 37,
-    disposition_values: ["gift", "donate", "sell", "haul", "keep/conveys", "TBD"],
+    disposition_values: ["gift", "donate", "sell", "haul", "keep", "convey", "TBD"],
     counts: {
       itemized_items: 3,
       grouped_lots: 1,
@@ -77,7 +77,7 @@ const demoCatalog: InventoryFile = {
       room: "Hall",
       description: "Demo fixture row only.",
       photos: "Photo 12",
-      disposition: "keep/conveys",
+      disposition: "convey",
       notes: "Demo conveyance example.",
     },
   ],

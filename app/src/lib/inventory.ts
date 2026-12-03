@@ -181,7 +181,8 @@ async function ensureLotState(inventory: InventoryFile): Promise<void> {
   if (seeded) return;
   for (const item of inventory.items) {
     const status =
-      item.disposition === "keep/conveys" && item.section.includes("fixture")
+      (item.disposition === "convey" || item.disposition === "keep/conveys") &&
+      item.section.includes("fixture")
         ? "done"
         : "open";
     await sql(

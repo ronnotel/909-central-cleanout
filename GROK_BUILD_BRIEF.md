@@ -31,7 +31,7 @@ Raw photo files are **not** stored in the repository. Photos live in a public Go
 | Fixture / conveyance entries | 9 | `FIXTURE-001` … `FIXTURE-009` |
 | Album photos | 37 (0 videos) | Photo 01 … Photo 37 |
 
-Almost every row is still `TBD`. The one decided conveyance item is **FIXTURE-007** (Tesla Wall Connector), marked `keep/conveys`.
+Almost every row is still `TBD`. The one decided conveyance item is **FIXTURE-007** (Tesla Wall Connector), marked `convey`.
 
 ## 2. Inventory data: files, schemas, and IDs
 
@@ -121,10 +121,11 @@ Use only these values (from `meta.disposition_values`):
 | `donate` | Give to a charity or reuse organization |
 | `sell` | List or sell |
 | `haul` | Remove as waste or junk pickup |
-| `keep/conveys` | Keep, take to the new home, **or** leave because it conveys with the house |
+| `keep` | Seller keeps and moves to separate storage (for example, wedding china) |
+| `convey` | Stays with the house / sale |
 | `TBD` | Not yet decided (the default for almost every row) |
 
-The app should treat these as the only legal status values. Most rows will start as `TBD`. **FIXTURE-007** is already `keep/conveys`.
+The app should treat these as the only legal status values. Most rows will start as `TBD`. **FIXTURE-007** is already `convey`. Legacy `keep/conveys` values (if any) migrate to `convey`.
 
 ### 2.5 Categories currently in use
 
@@ -181,7 +182,7 @@ Fixture that already conveys (seller decision recorded):
   "room": "Garage wall",
   "description": "White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078). Seller decision December 2, 2026: this charger stays with the house and is not a disposal item.",
   "photos": "Photo 29, Photo 32",
-  "disposition": "keep/conveys",
+  "disposition": "convey",
   "notes": "Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because ¶7 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property."
 }
 ```
@@ -259,7 +260,7 @@ An outdoor shed and a playset were **not visible** in the December 2 exterior ph
 
 Ron decided on **December 2, 2026** that **Tesla Wall Connector(s) stay with the house**. They convey and are **not for disposal**.
 
-- Catalog row: **FIXTURE-007**, disposition `keep/conveys`.
+- Catalog row: **FIXTURE-007**, disposition `convey`.
 - One hardwired unit was photographed in the garage (Photo 29, Photo 32), powered (green light) at the time of the photo.
 - Because ¶7 does **not** name EV chargers, this should still be **confirmed in writing with attorney Barbara Canning**. That is a documentation follow-up, not an open stay-or-remove decision.
 - The UniFi access point next to the charger (**ITEM-078**) is **separate**: it is removable network equipment and should be taken or factory-reset. It does not stay just because the charger stays.
@@ -311,13 +312,13 @@ Build a clean, practical tool for deciding and tracking the cleanout — not a m
 1. **Browse the catalog** with cards or a table of all `ITEM-*`, `LOT-*`, and `FIXTURE-*` rows. Show ID, name, section, category, room, disposition, and a short description.
 2. **Filter and search** by:
    - section (item / lot / fixture)
-   - disposition (`TBD`, `gift`, `donate`, `sell`, `haul`, `keep/conveys`)
+   - disposition (`TBD`, `gift`, `donate`, `sell`, `haul`, `keep`, `convey`)
    - category
    - location / room (with sensible grouping)
    - free-text search over name, description, notes, and ID
 3. **Photo view:** for each row, show or link the referenced album photos; allow opening a photo and seeing which other lots appear in it.
 4. **Status updates:** let a user change `disposition` (and optionally append a short note). Validate against the allowed values. Make it obvious that `TBD` is unresolved. Consider a simple “mark as decided” workflow and a progress count (e.g. 1 of 119 rows decided).
-5. **A clear “stays with the house” section:** list ¶7 conveyances and `keep/conveys` rows (especially FIXTURE-007) separately from the disposal list, so they cannot be mixed into a haul plan by accident. Call out exclusions the seller may still remove (grill, possible sprinkler/invisible fence, shed, playset, security system).
+5. **A clear “stays with the house” section:** list ¶7 conveyances and `convey` rows (especially FIXTURE-007) separately from the disposal list, so they cannot be mixed into a haul plan by accident. Call out exclusions the seller may still remove (grill, possible sprinkler/invisible fence, shed, playset, security system).
 6. **Open decisions view:** render `needs_closer_look` with photo references.
 7. **Export:** download the current data as CSV and JSON using the same field names as the source files, so Move Bot can merge updates back into the catalog repo. A printable broom-clean checklist (disposal items only, fixtures excluded) would also be useful.
 
@@ -333,7 +334,7 @@ Suggested workflow:
 2. When Ron or Move Bot updates lots, photos, or official dispositions in the catalog repo, the app should pick up the new JSON (rebuild, fetch-on-load, or a documented refresh).
 3. If the app itself records status changes, treat those as a **working layer** until they are written back. Export a JSON/CSV patch or a full file in the same schema, and leave it for Move Bot to commit to `ronnotel/909-central-cleanout`. Do not invent a private backend that becomes a second source of truth.
 4. Preserve IDs. Do not renumber. New items should continue the existing ID sequences.
-5. Keep fixtures and `keep/conveys` decisions (including the Tesla charger) intact unless a later official catalog update changes them.
+5. Keep fixtures and `convey` / `keep` decisions (including the Tesla charger as `convey`) intact unless a later official catalog update changes them.
 
 ## 8. Hosting
 

@@ -16,7 +16,7 @@ Neighbor telecom drop lines are not cataloged.
 
 Items with an estimated individual resale or replacement value under about $25–$50 are grouped into lots by room or category. Furniture, appliances, electronics, fitness equipment, instruments, notable art or decor, bikes, ladders, and major tools or yard equipment are itemized even when used condition may limit price. Built-in fixtures and items that stay under the as-is contract (¶7) are listed in a separate section so conveyance can be confirmed; they are not assumed to be part of the cleanout. Contract exclusions the seller may remove (sprinkler system, security system, outdoor shed, playset, attached gas grill, and invisible fence) are itemized or flagged when visible; they are not treated as automatic stay-with-the-house items.
 
-Disposition is **TBD** on every row so each line can be marked **gift**, **donate**, **sell**, **haul**, or **keep/conveys**.
+Disposition is **TBD** on every row so each line can be marked **gift**, **donate**, **sell**, **haul**, **keep**, or **convey**.
 
 ## Counts
 
@@ -145,7 +145,7 @@ Disposition is **TBD** on every row so each line can be marked **gift**, **donat
 | LOT-030 | grouped lot | Potted plants and solar path light at the rear walk | Outdoor/Patio | Rear walk, at the foot of the deck | TBD |
 | LOT-031 | grouped lot | Under-porch scrap and debris | Storage/Misc | Under the painted porch stairs (rear/side walk) | TBD |
 | LOT-032 | grouped lot | Backyard patio loose accessories | Outdoor/Patio | Backyard paver patio | TBD |
-| FIXTURE-007 | fixture / conveyance | Tesla Wall Connector (hardwired in the garage) | Electronics | Garage wall | keep/conveys |
+| FIXTURE-007 | fixture / conveyance | Tesla Wall Connector (hardwired in the garage) | Electronics | Garage wall | convey |
 | FIXTURE-008 | fixture / conveyance | Exterior hardscape, planted vegetation, and light fixtures | Outdoor/Patio | Rear deck, backyard patio, walks, and yards | TBD |
 | FIXTURE-009 | fixture / conveyance | Possible sprinkler or invisible-fence wiring (confirm) | Outdoor/Patio | Under the porch and yard (not fully visible) | TBD |
 
@@ -1206,7 +1206,7 @@ These look like house features, installed equipment, or contract stay/exclusion 
 - **Category:** Electronics
 - **Room:** Garage wall
 - **Photos:** Photo 29, Photo 32
-- **Disposition:** keep/conveys
+- **Disposition:** convey
 - **Description:** White Tesla Wall Connector EV charger, hardwired with conduit and a junction box, showing a green status light (powered) at the time of the photo. A UniFi access point is mounted beside it but is listed separately as removable equipment (ITEM-078). Seller decision December 2, 2026: this charger stays with the house and is not a disposal item.
 - **Notes:** Seller decision December 2, 2026: the Tesla Wall Connector stays with the house (conveys) and is not for disposal. Because ¶7 does not name EV chargers, this should be confirmed in writing with attorney Barbara Canning. One hardwired unit was photographed in the garage; the same stay decision applies to the Tesla Wall Connector(s) at the property.
 
@@ -1217,7 +1217,7 @@ These look like house features, installed equipment, or contract stay/exclusion 
 - **Photos:** Photo 33, Photo 34, Photo 35, Photo 36, Photo 37
 - **Disposition:** TBD
 - **Description:** Items that stay with the house under the as-is contract and ¶7, as seen in the new exterior photos: the rear wood deck, stairs, railings, and lattice; the paver patio; the built-in masonry block fire pit; wooden raised garden beds; fences; concrete walks and steps; in-ground planted trees, shrubs, and hedges; and installed exterior light fixtures (eave floods and a porch coach light). Storms and screens, the video doorbell, the garage door opener and remotes, and the sump pump also stay under ¶7 even though they are not the subject of these new photos. An outdoor shed and a playset are contract exclusions the seller may remove, but neither is visible in the new photos.
-- **Notes:** Keep/conveys. Do not add these to gift/donate/sell/haul lots. Loose patio furniture, the portable fire bowl, the deck grill, potted plants, and debris are listed separately as personal property.
+- **Notes:** Convey. Do not add these to gift/donate/sell/haul lots. Loose patio furniture, the portable fire bowl, the deck grill, potted plants, and debris are listed separately as personal property.
 
 ### FIXTURE-009 — Possible sprinkler or invisible-fence wiring (confirm)
 
@@ -1301,4 +1301,4 @@ Photo numbers follow the order of the [909 Central Cleanout](https://photos.app.
 - [inventory.json](inventory.json) — structured data
 - [Photo album](https://photos.app.goo.gl/79kGnbZpB2TvTss19)
 
-Disposition is left TBD so each line can be marked gift, donate, sell, haul, or keep/conveys. Raw photo files are not stored in the public repository; use the album link above.
+Disposition is left TBD so each line can be marked gift, donate, sell, haul, keep, or convey. Raw photo files are not stored in the public repository; use the album link above.
