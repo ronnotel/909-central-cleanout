@@ -1,4 +1,5 @@
-import inventoryData from "../../data/inventory.json";
+import "server-only";
+import catalogSeed from "./catalog-seed";
 import { sql } from "./db";
 import type {
   CatalogItem,
@@ -13,7 +14,7 @@ import { DISPOSITIONS, STATUSES } from "./types";
 const CLOSING_DATE = "2027-01-04";
 const ALBUM_URL = "https://photos.app.goo.gl/79kGnbZpB2TvTss19";
 
-const inventory = inventoryData as InventoryFile;
+const inventory = catalogSeed;
 let seeded = false;
 
 export function getAlbumUrl(): string {
