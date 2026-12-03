@@ -1,3 +1,5 @@
+import type pg from "pg";
+
 type SqlResult<T> = T[];
 
 type D1Like = {
@@ -17,6 +19,8 @@ const memory = {
   eventSeq: 1,
 };
 
+let pgPool: pg.Pool | undefined;
+
 function toSqlite(text: string): string {
   return text.replace(/\bnow\(\)/gi, "datetime('now')");
 }
@@ -29,6 +33,16 @@ async function getD1(): Promise<D1Like | null> {
   } catch {
     return null;
   }
+}
+
+async function getPgPool(): Promise<pg.Pool | null> {
+  const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+  if (!databaseUrl) return null;
+  if (!pgPool) {
+    const pgMod = await import("pg");
+    pgPool = new pgMod.default.Pool({ connectionString: databaseUrl, max: 5 });
+  }
+  return pgPool;
 }
 
 function memorySelectLotState(text: string, params: unknown[]): MemoryRow[] {
@@ -103,15 +117,9 @@ export async function sql<T = Record<string, unknown>>(
     return [] as T[];
   }
 
-  const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
-  if (databaseUrl !== "") {
-    const pg = await import("pg");
-    const pool = new pg.default.Pool({ connectionString: databaseUrl, max: 5 });
-    try {
-      return (await pool.query(text, params)).rows as T[];
-    } finally {
-      await pool.end();
-    }
+  const pool = await getPgPool();
+  if (pool) {
+    return (await pool.query(text, params)).rows as T[];
   }
 
   // Local Node preview without DATABASE_URL / D1.

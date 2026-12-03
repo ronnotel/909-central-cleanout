@@ -1,12 +1,37 @@
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
+import { getIdentity } from "../../cursor/identity";
 
 const COOKIE = "cleanout_session";
 
-function expectedCode(): string {
+function isWorkersRuntime(): boolean {
+  return (
+    typeof navigator !== "undefined" &&
+    (navigator as { userAgent?: string }).userAgent === "Cloudflare-Workers"
+  );
+}
+
+function isProductionRuntime(): boolean {
+  return (
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.CURSOR_APP_ID?.trim()) ||
+    Boolean(process.env.VERCEL) ||
+    isWorkersRuntime()
+  );
+}
+
+/** Household code from env only. Local non-production may use a sample. */
+function expectedCode(): string | null {
   const fromEnv = process.env.ACCESS_CODE?.trim();
   if (fromEnv) return fromEnv;
-  // Local / unpublished preview fallback only — set ACCESS_CODE when not using CF Access.
-  return "cleanout";
+  if (!isProductionRuntime()) return "cleanout";
+  return null;
+}
+
+function sessionSecret(): string | null {
+  const fromEnv = process.env.ACCESS_CODE?.trim();
+  if (fromEnv) return fromEnv;
+  if (!isProductionRuntime()) return "local-dev-cleanout";
+  return null;
 }
 
 function toBase64Url(bytes: Uint8Array): string {
@@ -48,6 +73,7 @@ function timingSafeEqualHex(a: string, b: string): boolean {
 
 export function verifyAccessCode(code: string): boolean {
   const expected = expectedCode();
+  if (!expected) return false;
   if (code.trim().length !== expected.length) return false;
   let out = 0;
   for (let i = 0; i < expected.length; i += 1) {
@@ -56,32 +82,68 @@ export function verifyAccessCode(code: string): boolean {
   return out === 0;
 }
 
-/** Cloudflare Access injects this after a successful Zero Trust login. */
-export async function accessEmail(): Promise<string | null> {
-  const h = await headers();
-  const email =
-    h.get("cf-access-authenticated-user-email") ||
-    h.get("Cf-Access-Authenticated-User-Email");
-  return email?.trim().toLowerCase() || null;
+export async function cursorViewer(request: Request): Promise<{
+  verified: boolean;
+  email?: string;
+  name?: string;
+  mode?: "cursor" | "local-sim";
+}> {
+  const identity = await getIdentity(request);
+  if (!identity.verified) return { verified: false };
+  // Simulated local viewer is never accepted in production / Workers / published apps.
+  if (identity.simulated) {
+    if (isProductionRuntime()) return { verified: false };
+    return {
+      verified: true,
+      mode: "local-sim",
+      email: identity.email || undefined,
+      name: identity.name || undefined,
+    };
+  }
+  if (identity.kind === "key") {
+    return {
+      verified: true,
+      mode: "cursor",
+      name: identity.name || "service",
+    };
+  }
+  return {
+    verified: true,
+    mode: "cursor",
+    email: identity.email || undefined,
+    name: identity.name || undefined,
+  };
 }
 
-export async function isAuthed(): Promise<boolean> {
-  if (await accessEmail()) return true;
+async function hasValidCodeSession(): Promise<boolean> {
+  const secret = sessionSecret();
+  if (!secret) return false;
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token) return false;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return false;
-  const secret = process.env.ACCESS_CODE?.trim() || "local-dev-cleanout";
   const expected = await hmacHex(secret, payload);
   return timingSafeEqualHex(sig, expected);
 }
 
-export async function sessionCookieValue(): Promise<string> {
-  const payload = toBase64Url(
-    new TextEncoder().encode(`ok:${Date.now()}`),
-  );
-  const secret = process.env.ACCESS_CODE?.trim() || "local-dev-cleanout";
+/**
+ * Auth for data routes:
+ * 1) Cryptographically verified Cursor identity (private/team publish)
+ * 2) Signed household ACCESS_CODE session cookie
+ *
+ * Never trust spoofable Cloudflare Access email headers.
+ */
+export async function isAuthed(request: Request): Promise<boolean> {
+  const viewer = await cursorViewer(request);
+  if (viewer.verified) return true;
+  return hasValidCodeSession();
+}
+
+export async function sessionCookieValue(): Promise<string | null> {
+  const secret = sessionSecret();
+  if (!secret) return null;
+  const payload = toBase64Url(new TextEncoder().encode(`ok:${Date.now()}`));
   return `${payload}.${await hmacHex(secret, payload)}`;
 }
 
@@ -89,12 +151,22 @@ export function sessionCookieName(): string {
   return COOKIE;
 }
 
+/** True only for local sample code — never in published production. */
 export function usingSampleAccessCode(): boolean {
-  return !process.env.ACCESS_CODE?.trim();
+  return !process.env.ACCESS_CODE?.trim() && !isProductionRuntime();
 }
 
-export async function currentActor(fallback?: string): Promise<string> {
-  const email = await accessEmail();
-  if (email) return email;
+export function accessCodeConfigured(): boolean {
+  return Boolean(expectedCode());
+}
+
+export async function currentActor(
+  request: Request,
+  fallback?: string,
+): Promise<string> {
+  const viewer = await cursorViewer(request);
+  if (viewer.verified) {
+    return viewer.name || viewer.email || fallback?.trim() || "helper";
+  }
   return fallback?.trim() || "helper";
 }

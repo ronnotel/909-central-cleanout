@@ -3,7 +3,7 @@ import { isAuthed } from "@/lib/auth";
 import { listLots } from "@/lib/inventory";
 
 export async function GET(request: Request) {
-  if (!(await isAuthed())) {
+  if (!(await isAuthed(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
@@ -16,5 +16,7 @@ export async function GET(request: Request) {
     status: searchParams.get("status") ?? undefined,
     assignee: searchParams.get("assignee") ?? undefined,
   });
-  return NextResponse.json(data);
+  return NextResponse.json(data, {
+    headers: { "cache-control": "private, no-store" },
+  });
 }

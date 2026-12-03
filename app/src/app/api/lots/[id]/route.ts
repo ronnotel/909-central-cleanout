@@ -4,18 +4,20 @@ import { getLot, updateLot } from "@/lib/inventory";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function GET(_request: Request, ctx: Ctx) {
-  if (!(await isAuthed())) {
+export async function GET(request: Request, ctx: Ctx) {
+  if (!(await isAuthed(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const { id } = await ctx.params;
   const lot = await getLot(id);
   if (!lot) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  return NextResponse.json(lot);
+  return NextResponse.json(lot, {
+    headers: { "cache-control": "private, no-store" },
+  });
 }
 
 export async function PATCH(request: Request, ctx: Ctx) {
-  if (!(await isAuthed())) {
+  if (!(await isAuthed(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const { id } = await ctx.params;
@@ -27,14 +29,12 @@ export async function PATCH(request: Request, ctx: Ctx) {
     resolutionNote?: string;
     actor?: string;
   };
-  const actor = await currentActor(body.actor);
-  if (!actor || actor === "helper") {
-    if (!body.actor?.trim()) {
-      return NextResponse.json(
-        { error: "Your name is required to save changes" },
-        { status: 400 },
-      );
-    }
+  const actor = await currentActor(request, body.actor);
+  if (!body.actor?.trim() && actor === "helper") {
+    return NextResponse.json(
+      { error: "Your name is required to save changes" },
+      { status: 400 },
+    );
   }
   try {
     const lot = await updateLot(id, {
@@ -46,7 +46,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
       actor: body.actor?.trim() || actor,
     });
     if (!lot) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    return NextResponse.json(lot);
+    return NextResponse.json(lot, {
+      headers: { "cache-control": "private, no-store" },
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Update failed";
     return NextResponse.json({ error: message }, { status: 400 });

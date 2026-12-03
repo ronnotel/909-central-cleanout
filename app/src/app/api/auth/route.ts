@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
-  accessEmail,
+  accessCodeConfigured,
+  cursorViewer,
   isAuthed,
   sessionCookieName,
   sessionCookieValue,
@@ -8,28 +9,52 @@ import {
   verifyAccessCode,
 } from "@/lib/auth";
 
-export async function GET() {
-  const email = await accessEmail();
-  const ok = await isAuthed();
+export async function GET(request: Request) {
+  const viewer = await cursorViewer(request);
+  const ok = await isAuthed(request);
   return NextResponse.json({
     authenticated: ok,
-    sampleAccess: usingSampleAccessCode() && !email,
-    mode: email ? "cloudflare-access" : ok ? "code" : "none",
-    email,
+    sampleAccess: usingSampleAccessCode(),
+    codeConfigured: accessCodeConfigured(),
+    mode: viewer.verified
+      ? viewer.mode === "local-sim"
+        ? "local-sim"
+        : "cursor"
+      : ok
+        ? "code"
+        : "none",
+    email: viewer.email ?? null,
+    name: viewer.name ?? null,
   });
 }
 
 export async function POST(request: Request) {
-  // Cloudflare Access already signed the user in — no household code needed.
-  if (await accessEmail()) {
-    return NextResponse.json({ ok: true, mode: "cloudflare-access" });
+  const viewer = await cursorViewer(request);
+  if (viewer.verified) {
+    return NextResponse.json({
+      ok: true,
+      mode: viewer.mode === "local-sim" ? "local-sim" : "cursor",
+    });
+  }
+  if (!accessCodeConfigured()) {
+    return NextResponse.json(
+      { error: "Access code is not configured" },
+      { status: 503 },
+    );
   }
   const body = (await request.json().catch(() => ({}))) as { code?: string };
   if (!body.code || !verifyAccessCode(body.code)) {
     return NextResponse.json({ error: "Invalid access code" }, { status: 401 });
   }
+  const cookie = await sessionCookieValue();
+  if (!cookie) {
+    return NextResponse.json(
+      { error: "Access code is not configured" },
+      { status: 503 },
+    );
+  }
   const res = NextResponse.json({ ok: true, mode: "code" });
-  res.cookies.set(sessionCookieName(), await sessionCookieValue(), {
+  res.cookies.set(sessionCookieName(), cookie, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

@@ -7,8 +7,10 @@ import { DISPOSITIONS, STATUSES } from "@/lib/types";
 type AuthState = {
   authenticated: boolean;
   sampleAccess: boolean;
-  mode?: "cloudflare-access" | "code" | "none";
+  codeConfigured?: boolean;
+  mode?: "cursor" | "local-sim" | "code" | "none";
   email?: string | null;
+  name?: string | null;
 };
 
 type LotsPayload = {
@@ -79,15 +81,22 @@ export default function CleanoutApp() {
     const stored = window.localStorage.getItem(HELPER_KEY) ?? "";
     void fetch("/api/auth")
       .then((r) => r.json())
-      .then((j: AuthState) => {
-        setAuth(j);
-        if (j.email && !stored) {
-          setHelperName(j.email.split("@")[0] || j.email);
-        } else {
+      .then((j) => {
+        const state = j as AuthState;
+        setAuth(state);
+        if (stored) {
           setHelperName(stored);
+        } else if (state.name) {
+          setHelperName(state.name);
+        } else if (state.email) {
+          setHelperName(state.email.split("@")[0] || state.email);
+        } else {
+          setHelperName("");
         }
       })
-      .catch(() => setAuth({ authenticated: false, sampleAccess: true }));
+      .catch(() =>
+        setAuth({ authenticated: false, sampleAccess: false, mode: "none" }),
+      );
   }, []);
 
   async function unlock(e: React.FormEvent) {
@@ -99,10 +108,17 @@ export default function CleanoutApp() {
       body: JSON.stringify({ code }),
     });
     if (!res.ok) {
-      setAuthError("That code did not work. Try again.");
+      const err = (await res.json().catch(() => ({}))) as { error?: string };
+      setAuthError(err.error || "That code did not work. Try again.");
       return;
     }
-    setAuth({ authenticated: true, sampleAccess: auth?.sampleAccess ?? true });
+    setAuth({
+      authenticated: true,
+      sampleAccess: false,
+      mode: "code",
+      email: auth?.email ?? null,
+      name: auth?.name ?? null,
+    });
   }
 
   async function refresh() {
@@ -121,7 +137,11 @@ export default function CleanoutApp() {
         fetch("/api/progress"),
       ]);
       if (lotsRes.status === 401 || progRes.status === 401) {
-        setAuth({ authenticated: false, sampleAccess: auth?.sampleAccess ?? true });
+        setAuth({
+          authenticated: false,
+          sampleAccess: Boolean(auth?.sampleAccess),
+          mode: "none",
+        });
         return;
       }
       const lotsJson = (await lotsRes.json()) as LotsPayload;
@@ -209,9 +229,7 @@ export default function CleanoutApp() {
           </h1>
           <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">
             A shared board for family and friends clearing the house before close.
-            Production is gated by Cloudflare Access on{" "}
-            <span className="whitespace-nowrap">909cleanout.baakkonen.org</span>.
-            Locally, enter the household access code.
+            Sign in through Cursor (private/team) or enter the household access code.
           </p>
           <form onSubmit={unlock} className="mt-8 space-y-4">
             <label className="block text-sm text-[var(--ink-soft)]">
@@ -222,7 +240,7 @@ export default function CleanoutApp() {
                 autoComplete="current-password"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder={auth.sampleAccess ? "Local preview: cleanout" : "Household code"}
+                placeholder="Household code"
               />
             </label>
             {authError ? (
@@ -230,8 +248,7 @@ export default function CleanoutApp() {
             ) : null}
             {auth.sampleAccess ? (
               <p className="text-sm text-[var(--ink-soft)]">
-                Preview mode uses sample code <code>cleanout</code>. Set{" "}
-                <code>ACCESS_CODE</code> when publishing.
+                Local development only: sample code is available on this machine.
               </p>
             ) : null}
             <button className="btn btn-primary w-full sm:w-auto" type="submit">
