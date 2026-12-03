@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getIdentity } from "../../cursor/identity";
 
 const COOKIE = "cleanout_session";
@@ -19,16 +20,33 @@ function isProductionRuntime(): boolean {
   );
 }
 
+async function workerEnv(): Promise<Record<string, unknown>> {
+  try {
+    const mod = await import("cloudflare:workers");
+    return (mod as { env?: Record<string, unknown> }).env ?? {};
+  } catch {
+    return {};
+  }
+}
+
+async function envText(name: string): Promise<string | null> {
+  const fromProcess = process.env[name]?.trim();
+  if (fromProcess) return fromProcess;
+  const env = await workerEnv();
+  const value = env[name];
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
 /** Household code from env only. Local non-production may use a sample. */
-function expectedCode(): string | null {
-  const fromEnv = process.env.ACCESS_CODE?.trim();
+async function expectedCode(): Promise<string | null> {
+  const fromEnv = await envText("ACCESS_CODE");
   if (fromEnv) return fromEnv;
   if (!isProductionRuntime()) return "cleanout";
   return null;
 }
 
-function sessionSecret(): string | null {
-  const fromEnv = process.env.ACCESS_CODE?.trim();
+async function sessionSecret(): Promise<string | null> {
+  const fromEnv = await envText("ACCESS_CODE");
   if (fromEnv) return fromEnv;
   if (!isProductionRuntime()) return "local-dev-cleanout";
   return null;
@@ -71,8 +89,8 @@ function timingSafeEqualHex(a: string, b: string): boolean {
   return out === 0;
 }
 
-export function verifyAccessCode(code: string): boolean {
-  const expected = expectedCode();
+export async function verifyAccessCode(code: string): Promise<boolean> {
+  const expected = await expectedCode();
   if (!expected) return false;
   if (code.trim().length !== expected.length) return false;
   let out = 0;
@@ -115,8 +133,55 @@ export async function cursorViewer(request: Request): Promise<{
   };
 }
 
+type AccessViewer = {
+  verified: boolean;
+  email?: string;
+  name?: string;
+};
+
+let jwks: ReturnType<typeof createRemoteJWKSet> | null = null;
+let jwksTeamDomain: string | null = null;
+
+/**
+ * Cryptographically verify Cloudflare Access JWT.
+ * Do not trust spoofable Cf-Access-Authenticated-User-Email alone.
+ */
+export async function accessViewer(request: Request): Promise<AccessViewer> {
+  const token = request.headers.get("cf-access-jwt-assertion")?.trim();
+  if (!token) return { verified: false };
+
+  const teamDomain = (
+    (await envText("CF_ACCESS_TEAM_DOMAIN")) ||
+    "https://optiongeek.cloudflareaccess.com"
+  ).replace(/\/$/, "");
+  const audience = await envText("CF_ACCESS_AUD");
+  if (!audience) return { verified: false };
+
+  try {
+    if (!jwks || jwksTeamDomain !== teamDomain) {
+      jwks = createRemoteJWKSet(
+        new URL(`${teamDomain}/cdn-cgi/access/certs`),
+      );
+      jwksTeamDomain = teamDomain;
+    }
+    const { payload } = await jwtVerify(token, jwks, {
+      issuer: teamDomain,
+      audience,
+    });
+    const email =
+      typeof payload.email === "string" ? payload.email : undefined;
+    const name =
+      typeof payload.name === "string"
+        ? payload.name
+        : email?.split("@")[0] || undefined;
+    return { verified: true, email, name };
+  } catch {
+    return { verified: false };
+  }
+}
+
 async function hasValidCodeSession(): Promise<boolean> {
-  const secret = sessionSecret();
+  const secret = await sessionSecret();
   if (!secret) return false;
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
@@ -130,18 +195,19 @@ async function hasValidCodeSession(): Promise<boolean> {
 /**
  * Auth for data routes:
  * 1) Cryptographically verified Cursor identity (private/team publish)
- * 2) Signed household ACCESS_CODE session cookie
- *
- * Never trust spoofable Cloudflare Access email headers.
+ * 2) Verified Cloudflare Access JWT (production edge gate)
+ * 3) Signed household ACCESS_CODE session cookie (optional fallback)
  */
 export async function isAuthed(request: Request): Promise<boolean> {
   const viewer = await cursorViewer(request);
   if (viewer.verified) return true;
+  const access = await accessViewer(request);
+  if (access.verified) return true;
   return hasValidCodeSession();
 }
 
 export async function sessionCookieValue(): Promise<string | null> {
-  const secret = sessionSecret();
+  const secret = await sessionSecret();
   if (!secret) return null;
   const payload = toBase64Url(new TextEncoder().encode(`ok:${Date.now()}`));
   return `${payload}.${await hmacHex(secret, payload)}`;
@@ -152,12 +218,12 @@ export function sessionCookieName(): string {
 }
 
 /** True only for local sample code — never in published production. */
-export function usingSampleAccessCode(): boolean {
-  return !process.env.ACCESS_CODE?.trim() && !isProductionRuntime();
+export async function usingSampleAccessCode(): Promise<boolean> {
+  return !(await envText("ACCESS_CODE")) && !isProductionRuntime();
 }
 
-export function accessCodeConfigured(): boolean {
-  return Boolean(expectedCode());
+export async function accessCodeConfigured(): Promise<boolean> {
+  return Boolean(await expectedCode());
 }
 
 export async function currentActor(
@@ -167,6 +233,10 @@ export async function currentActor(
   const viewer = await cursorViewer(request);
   if (viewer.verified) {
     return viewer.name || viewer.email || fallback?.trim() || "helper";
+  }
+  const access = await accessViewer(request);
+  if (access.verified) {
+    return access.name || access.email || fallback?.trim() || "helper";
   }
   return fallback?.trim() || "helper";
 }
