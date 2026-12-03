@@ -3,7 +3,7 @@
 import { useDeferredValue, useEffect, useMemo, useState, startTransition } from "react";
 import type { LotView, ProgressStats } from "@/lib/types";
 import { DISPOSITIONS, STATUSES } from "@/lib/types";
-import { photoSrc } from "@/lib/photos";
+import { featuredPhotoSrc, photoSrc } from "@/lib/photos";
 
 type AuthState = {
   authenticated: boolean;
@@ -430,33 +430,56 @@ export default function CleanoutApp() {
             </button>
           </div>
           <ul className="max-h-[70vh] divide-y divide-[var(--line)] overflow-y-auto">
-            {(data?.lots ?? []).map((lot) => (
+            {(data?.lots ?? []).map((lot) => {
+              const thumb = featuredPhotoSrc(lot.photoList);
+              return (
               <li key={lot.id}>
                 <button
                   type="button"
-                  className="lot-row flex w-full flex-col gap-1 border-l-2 border-transparent px-4 py-3 text-left"
+                  className="lot-row flex w-full items-stretch gap-3 border-l-2 border-transparent px-4 py-3 text-left"
                   data-active={selectedId === lot.id}
                   onClick={() => setSelectedId(lot.id)}
                 >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium uppercase tracking-wide text-[var(--mist)]">
-                      {lot.id}
+                  {thumb ? (
+                    <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[var(--paper)] sm:h-[4.5rem] sm:w-[4.5rem]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={thumb}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     </span>
-                    <span className="status-pill" data-status={lot.status}>
-                      {lot.status}
+                  ) : (
+                    <span
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-[var(--paper)] text-[0.65rem] uppercase tracking-wide text-[var(--mist)] sm:h-[4.5rem] sm:w-[4.5rem]"
+                      aria-hidden
+                    >
+                      No photo
                     </span>
-                    <span className="rounded-full bg-[var(--paper-deep)] px-2 py-0.5 text-xs text-[var(--ink-soft)]">
-                      {lot.disposition}
+                  )}
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-medium uppercase tracking-wide text-[var(--mist)]">
+                        {lot.id}
+                      </span>
+                      <span className="status-pill" data-status={lot.status}>
+                        {lot.status}
+                      </span>
+                      <span className="rounded-full bg-[var(--paper-deep)] px-2 py-0.5 text-xs text-[var(--ink-soft)]">
+                        {lot.disposition}
+                      </span>
                     </span>
-                  </div>
-                  <div className="font-medium leading-snug">{lot.name}</div>
-                  <div className="text-sm text-[var(--ink-soft)]">
-                    {lot.room} · {lot.category}
-                    {lot.assignee ? ` · ${lot.assignee}` : ""}
-                  </div>
+                    <span className="font-medium leading-snug">{lot.name}</span>
+                    <span className="text-sm text-[var(--ink-soft)]">
+                      {lot.room} · {lot.category}
+                      {lot.assignee ? ` · ${lot.assignee}` : ""}
+                    </span>
+                  </span>
                 </button>
               </li>
-            ))}
+              );
+            })}
             {!loading && (data?.lots.length ?? 0) === 0 ? (
               <li className="px-4 py-10 text-center text-[var(--ink-soft)]">
                 No lots match these filters.

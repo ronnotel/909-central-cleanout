@@ -17,3 +17,13 @@ export function photoNumber(label: string): number | null {
   if (!Number.isFinite(n) || n < 1 || n > PHOTO_COUNT) return null;
   return n;
 }
+
+/** First resolvable still for a lot's photo labels (board card thumbnail). */
+export function featuredPhotoSrc(labels: string[] | undefined | null): string | null {
+  if (!labels?.length) return null;
+  for (const label of labels) {
+    const src = photoSrc(label);
+    if (src) return src;
+  }
+  return null;
+}
