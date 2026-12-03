@@ -9,7 +9,7 @@ type AuthState = {
   authenticated: boolean;
   sampleAccess: boolean;
   codeConfigured?: boolean;
-  mode?: "cursor" | "local-sim" | "code" | "none";
+  mode?: "cursor" | "local-sim" | "access" | "code" | "none";
   email?: string | null;
   name?: string | null;
 };
@@ -230,32 +230,47 @@ export default function CleanoutApp() {
           </h1>
           <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">
             A shared board for family and friends clearing the house before close.
-            Sign in through Cursor (private/team) or enter the household access code.
+            Production uses Cloudflare Access (email OTP). Optional household code
+            is a fallback when Access is not in front.
           </p>
-          <form onSubmit={unlock} className="mt-8 space-y-4">
-            <label className="block text-sm text-[var(--ink-soft)]">
-              Access code
-              <input
-                className="field mt-2"
-                type="password"
-                autoComplete="current-password"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="Household code"
-              />
-            </label>
-            {authError ? (
-              <p className="text-sm text-[var(--clay)]">{authError}</p>
-            ) : null}
-            {auth.sampleAccess ? (
-              <p className="text-sm text-[var(--ink-soft)]">
-                Local development only: sample code is available on this machine.
-              </p>
-            ) : null}
-            <button className="btn btn-primary w-full sm:w-auto" type="submit">
-              Open the board
-            </button>
-          </form>
+          {auth.codeConfigured ? (
+            <form onSubmit={unlock} className="mt-8 space-y-4">
+              <label className="block text-sm text-[var(--ink-soft)]">
+                Access code
+                <input
+                  className="field mt-2"
+                  type="password"
+                  autoComplete="current-password"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  placeholder="Household code"
+                />
+              </label>
+              {authError ? (
+                <p className="text-sm text-[var(--clay)]">{authError}</p>
+              ) : null}
+              {auth.sampleAccess ? (
+                <p className="text-sm text-[var(--ink-soft)]">
+                  Local development only: sample code is available on this machine.
+                </p>
+              ) : null}
+              <button className="btn btn-primary w-full sm:w-auto" type="submit">
+                Open the board
+              </button>
+            </form>
+          ) : (
+            <p className="mt-8 text-sm leading-relaxed text-[var(--ink-soft)]">
+              Open{" "}
+              <a
+                className="underline decoration-[var(--leaf)] underline-offset-2"
+                href="https://909cleanout.baakkonen.org"
+              >
+                909cleanout.baakkonen.org
+              </a>{" "}
+              and complete the Cloudflare Access email sign-in. Ask Ron to add your
+              email to the allow-list if you are blocked.
+            </p>
+          )}
         </div>
       </main>
     );

@@ -14,6 +14,13 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       DB: bindings.d1({ name: "cleanout-db" }),
+      // Cloudflare Access JWT audience for 909cleanout.baakkonen.org
+      CF_ACCESS_AUD: bindings.text(
+        "6f54ecbf93ee4b24fc3e639c9613753f4ceda274ee07a91e0aaa84012956537b",
+      ),
+      CF_ACCESS_TEAM_DOMAIN: bindings.text(
+        "https://optiongeek.cloudflareaccess.com",
+      ),
     },
   }),
 });
