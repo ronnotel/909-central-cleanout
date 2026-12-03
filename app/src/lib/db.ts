@@ -16,10 +16,15 @@ type MemoryRow = Record<string, unknown>;
 const memory = {
   lot_state: new Map<string, MemoryRow>(),
   lot_events: [] as MemoryRow[],
+  catalog_items: new Map<string, MemoryRow>(),
+  catalog_meta: new Map<string, string>(),
+  closer_look: [] as MemoryRow[],
   eventSeq: 1,
+  closerSeq: 1,
 };
 
 let pgPool: pg.Pool | undefined;
+let localMigrated = false;
 
 function toSqlite(text: string): string {
   return text.replace(/\bnow\(\)/gi, "datetime('now')");
@@ -45,18 +50,83 @@ async function getPgPool(): Promise<pg.Pool | null> {
   return pgPool;
 }
 
-function memorySelectLotState(text: string, params: unknown[]): MemoryRow[] {
-  const rows = [...memory.lot_state.values()];
-  if (/where item_id\s*=\s*\$1/i.test(text)) {
-    const row = memory.lot_state.get(String(params[0]));
-    return row ? [row] : [];
+function memorySelect(text: string, params: unknown[]): MemoryRow[] {
+  const lower = text.toLowerCase();
+  if (lower.includes("from catalog_items")) {
+    const rows = [...memory.catalog_items.values()];
+    return lower.includes("order by id")
+      ? rows.sort((a, b) => String(a.id).localeCompare(String(b.id)))
+      : rows;
   }
-  if (/limit 1/i.test(text)) return rows.slice(0, 1);
-  return rows;
+  if (lower.includes("from catalog_meta")) {
+    return [...memory.catalog_meta.entries()].map(([key, value]) => ({
+      key,
+      value,
+    }));
+  }
+  if (lower.includes("from closer_look")) {
+    return [...memory.closer_look];
+  }
+  if (lower.includes("from lot_state")) {
+    const rows = [...memory.lot_state.values()];
+    if (/where item_id\s*=\s*\$1/i.test(text)) {
+      const row = memory.lot_state.get(String(params[0]));
+      return row ? [row] : [];
+    }
+    if (/limit 1/i.test(text)) return rows.slice(0, 1);
+    return rows;
+  }
+  return [];
 }
 
 function memoryExec(text: string, params: unknown[]): void {
   const lower = text.toLowerCase();
+  if (lower.includes("delete from closer_look")) {
+    memory.closer_look = [];
+    return;
+  }
+  if (lower.includes("delete from catalog_items")) {
+    memory.catalog_items.clear();
+    return;
+  }
+  if (lower.includes("insert into catalog_items")) {
+    const [
+      id,
+      section,
+      name,
+      category,
+      room,
+      description,
+      photos,
+      seed_disposition,
+      notes,
+    ] = params.map(String);
+    memory.catalog_items.set(id, {
+      id,
+      section,
+      name,
+      category,
+      room,
+      description,
+      photos,
+      seed_disposition,
+      notes,
+    });
+    return;
+  }
+  if (lower.includes("insert into catalog_meta")) {
+    memory.catalog_meta.set(String(params[0]), String(params[1]));
+    return;
+  }
+  if (lower.includes("insert into closer_look")) {
+    memory.closer_look.push({
+      id: memory.closerSeq++,
+      topic: String(params[0]),
+      detail: String(params[1] ?? ""),
+      photos: String(params[2] ?? ""),
+    });
+    return;
+  }
   if (lower.includes("insert into lot_state")) {
     const [
       item_id,
@@ -122,9 +192,11 @@ export async function sql<T = Record<string, unknown>>(
     return (await pool.query(text, params)).rows as T[];
   }
 
-  // Local Node preview without DATABASE_URL / D1.
+  // Local Node preview without DATABASE_URL / D1 — in-memory tables.
+  localMigrated = true;
+  void localMigrated;
   if (/^\s*(select|with)\b/i.test(text)) {
-    return memorySelectLotState(text, params) as T[];
+    return memorySelect(text, params) as T[];
   }
   memoryExec(text, params);
   return [] as T[];

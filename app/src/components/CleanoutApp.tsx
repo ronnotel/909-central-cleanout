@@ -270,10 +270,12 @@ export default function CleanoutApp() {
       <header className="animate-rise mb-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <p className="mb-2 text-sm uppercase tracking-[0.18em] text-[var(--mist)]">
-            909 Central Ave · Wilmette
+            {data?.meta.property || "Cleanout board"}
           </p>
           <h1 className="brand-mark text-4xl leading-[1.05] text-[var(--ink)] sm:text-5xl">
-            909 Central Cleanout
+            {data?.meta.title?.includes("Sample")
+              ? "Cleanout preview"
+              : "909 Central Cleanout"}
           </h1>
           <p className="mt-3 max-w-xl text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">
             Browse lots, claim what you can move, and log gift / donate / sell / haul

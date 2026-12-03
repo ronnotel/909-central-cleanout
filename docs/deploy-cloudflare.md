@@ -39,6 +39,10 @@ Until Access is attached, do not share the Worker URL broadly.
 
 Do not paste secrets in chat. Optional Worker secret `ACCESS_CODE` for non-Access fallbacks. D1 needs no connection string (`DB` binding).
 
+## Seed the real catalog into D1
+
+The Worker does **not** ship the real `inventory.json`. After the first deploy (or whenever the catalog changes), seed D1 from the repo root using Wrangler or a one-off script against `cleanout-db`. Until then the app shows anonymous demo lots only.
+
 ## Cursor publish-app
 
-Temporary private/team preview only. Production remains the custom domain + Access.
+Temporary private/team preview only (demo catalog). Production remains the custom domain + Access with a D1 seed of the real inventory.

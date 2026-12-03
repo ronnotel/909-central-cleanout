@@ -2,22 +2,33 @@
 
 Shared board for helpers clearing the house before closing.
 
-**Production target:** [https://909cleanout.baakkonen.org](https://909cleanout.baakkonen.org) behind Cloudflare Access (signed-in only). Cursor publish-app is a temporary private/team preview only.
+**Production target:** [https://909cleanout.baakkonen.org](https://909cleanout.baakkonen.org) behind Cloudflare Access.
+
+Cursor publish-app is a **temporary private/team preview** only and ships **anonymous demo lots** — not the real household catalog.
 
 ## Features
 
-- Browse / filter / search catalog lots
-- Claim or assign a lot (name + optional due note)
-- Log disposition, status (`open` / `in progress` / `done`), and a resolution note
+- Browse / filter / search lots
+- Claim or assign work
+- Log disposition, status, and resolution notes
 - Progress toward closing
-- Photo numbers link out to the shared Google Photos album
 
-## Stack
+## Data model
 
-- Next.js App Router (vinext on Cloudflare Workers for production)
-- Catalog seed: server-only module `src/lib/catalog-seed.ts` (not a public static file)
-- Durable state: Cloudflare D1 in production; Postgres when `DATABASE_URL` is set; in-memory locally
-- Auth: verified Cursor identity (private/team publish) and/or household `ACCESS_CODE` session
+- Day-to-day state: database (`lot_state`, `lot_events`)
+- Catalog rows: database (`catalog_items`, `catalog_meta`, `closer_look`)
+- Empty DB auto-fills a tiny **demo** catalog (no real address or personal lots)
+- Real catalog: keep `inventory.json` at the **repo root** (outside `app/`) and seed with:
+
+```bash
+# from repo root, against Postgres
+DATABASE_URL=... node scripts/seed-catalog-to-postgres.mjs
+```
+
+## Auth
+
+- Verified Cursor identity (private/team publish)
+- And/or household `ACCESS_CODE` session (rate-limited)
 
 ## Local
 
@@ -27,10 +38,6 @@ npm install
 env -u DATABASE_URL npm run dev
 ```
 
-## Deploy (Cloudflare)
+## Cloudflare deploy
 
-```bash
-npm run deploy:vinext
-```
-
-Checklist: [../docs/deploy-cloudflare.md](../docs/deploy-cloudflare.md)
+See [../docs/deploy-cloudflare.md](../docs/deploy-cloudflare.md).
