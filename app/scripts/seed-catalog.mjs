@@ -104,7 +104,8 @@ try {
   // Ensure assignment rows exist for new catalog ids without wiping helper work.
   for (const item of inventory.items) {
     const status =
-      item.disposition === "keep/conveys" &&
+      (item.disposition === "convey" ||
+        item.disposition === "keep/conveys") &&
       String(item.section).includes("fixture")
         ? "done"
         : "open";

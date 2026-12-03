@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useEffect, useMemo, useState, startTransition } from "react";
 import type { LotView, ProgressStats } from "@/lib/types";
-import { DISPOSITIONS, STATUSES } from "@/lib/types";
+import { DISPOSITIONS, STATUSES, dispositionLabel } from "@/lib/types";
 import { featuredPhotoSrc, photoSrc } from "@/lib/photos";
 
 type AuthState = {
@@ -354,7 +354,7 @@ export default function CleanoutApp() {
                 key={d}
                 className="rounded-full border border-[var(--line)] bg-white/50 px-2.5 py-1 text-xs text-[var(--ink-soft)]"
               >
-                {d}: {progress?.progress.byDisposition[d] ?? 0}
+                {dispositionLabel(d)}: {progress?.progress.byDisposition[d] ?? 0}
               </span>
             ))}
           </div>
@@ -404,7 +404,7 @@ export default function CleanoutApp() {
           <option value="">All dispositions</option>
           {DISPOSITIONS.map((d) => (
             <option key={d} value={d}>
-              {d}
+              {dispositionLabel(d)}
             </option>
           ))}
         </select>
@@ -482,7 +482,7 @@ export default function CleanoutApp() {
                         {lot.status}
                       </span>
                       <span className="rounded-full bg-[var(--paper-deep)] px-2 py-0.5 text-xs text-[var(--ink-soft)]">
-                        {lot.disposition}
+                        {dispositionLabel(lot.disposition)}
                       </span>
                     </span>
                     <span className="font-medium leading-snug">{lot.name}</span>
@@ -599,7 +599,7 @@ export default function CleanoutApp() {
                   >
                     {DISPOSITIONS.map((d) => (
                       <option key={d} value={d}>
-                        {d}
+                        {dispositionLabel(d)}
                       </option>
                     ))}
                   </select>

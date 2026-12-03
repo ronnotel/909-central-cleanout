@@ -30,6 +30,24 @@ node scripts/seed-d1-catalog.mjs
 
 Uses `household-catalog.seed.json` (~119 lots). Re-run after catalog changes.
 
+## Disposition migration (`keep/conveys` → `convey`)
+
+Legacy `keep/conveys` means stays with the house → **`convey`**. **`keep`** is separate (seller moves to storage) and is not invented by the migration.
+
+After merging code that splits these values:
+
+```bash
+cd app
+# 1) Rewrite existing D1 lot_state / catalog_items rows
+node scripts/migrate-keep-convey-d1.mjs
+# 2) Redeploy Worker so the UI accepts keep | convey
+npm run deploy:vinext
+# 3) Refresh catalog seed (meta + seed_disposition)
+node scripts/seed-d1-catalog.mjs
+```
+
+Cursor publish Postgres: `npm run build` runs `scripts/migrate.mjs`, which applies `migrations/pg/003_split_keep_convey.sql`, then `seed-catalog.mjs`. Or run the same `UPDATE` statements against `DATABASE_URL` once.
+
 ## DNS
 
 Prefer **Workers → 909-central-cleanout → Domains → Custom Domain** and add `909cleanout.baakkonen.org` (Cloudflare creates the DNS record). Or CNAME `909cleanout` → the Worker `workers.dev` hostname, **Proxied**.

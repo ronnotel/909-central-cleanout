@@ -3,11 +3,30 @@ export const DISPOSITIONS = [
   "donate",
   "sell",
   "haul",
-  "keep/conveys",
+  "keep",
+  "convey",
   "TBD",
 ] as const;
 
 export type Disposition = (typeof DISPOSITIONS)[number];
+
+/** Display labels for filters, pills, and editors. */
+export const DISPOSITION_LABELS: Record<Disposition, string> = {
+  gift: "Gift",
+  donate: "Donate",
+  sell: "Sell",
+  haul: "Haul",
+  keep: "Keep",
+  convey: "Convey",
+  TBD: "TBD",
+};
+
+export function dispositionLabel(value: string): string {
+  if ((DISPOSITIONS as readonly string[]).includes(value)) {
+    return DISPOSITION_LABELS[value as Disposition];
+  }
+  return value;
+}
 
 export const STATUSES = ["open", "in progress", "done"] as const;
 export type LotStatus = (typeof STATUSES)[number];
