@@ -45,4 +45,4 @@ The Worker does **not** ship the real `inventory.json`. After the first deploy (
 
 ## Cursor publish-app
 
-Temporary private/team preview only (demo catalog). Production remains the custom domain + Access with a D1 seed of the real inventory.
+Temporary private/team preview. Publish build migrates Postgres and runs `seed-catalog.mjs` so the private app shows the real household catalog (from `app/scripts/household-catalog.seed.json`, synced from repo-root `inventory.json`). Production remains the custom domain + Access with a D1 seed of the real inventory.

@@ -122,12 +122,34 @@ async function readInventoryFromDb(): Promise<InventoryFile | null> {
   };
 }
 
+function hasDurableDatabase(): boolean {
+  return Boolean(process.env.DATABASE_URL?.trim());
+}
+
 async function ensureCatalog(): Promise<InventoryFile> {
   if (cachedInventory) return cachedInventory;
   let inventory = await readInventoryFromDb();
   if (!inventory) {
-    await writeInventoryToDb(demoCatalog);
-    inventory = demoCatalog;
+    // Demo seed is local/fallback only. Published Postgres is filled at build
+    // by scripts/seed-catalog.mjs from household-catalog.seed.json.
+    if (!hasDurableDatabase()) {
+      await writeInventoryToDb(demoCatalog);
+      inventory = demoCatalog;
+    } else {
+      inventory = {
+        ...demoCatalog,
+        meta: {
+          ...demoCatalog.meta,
+          title: "Catalog not seeded",
+          property: "Awaiting catalog seed",
+          purpose:
+            "Database is empty. Re-publish/build so seed-catalog.mjs can load the household catalog, or run the repo-root seed script against DATABASE_URL.",
+          photos_in_album: 0,
+        },
+        items: [],
+        needs_closer_look: [],
+      };
+    }
   }
   cachedInventory = inventory;
   return inventory;
