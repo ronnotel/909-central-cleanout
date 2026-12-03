@@ -4,7 +4,7 @@ Shared board for helpers clearing the house before closing.
 
 **Production target:** [https://909cleanout.baakkonen.org](https://909cleanout.baakkonen.org) behind Cloudflare Access.
 
-Cursor publish-app is a **temporary private/team preview** only and ships **anonymous demo lots** — not the real household catalog.
+Cursor publish-app is a **temporary private/team preview**. On publish/build it loads the household catalog into Postgres from `scripts/household-catalog.seed.json` (not from a public static URL). Local runs without `DATABASE_URL` still use a tiny anonymous demo catalog.
 
 ## Features
 
@@ -17,12 +17,16 @@ Cursor publish-app is a **temporary private/team preview** only and ships **anon
 
 - Day-to-day state: database (`lot_state`, `lot_events`)
 - Catalog rows: database (`catalog_items`, `catalog_meta`, `closer_look`)
-- Empty DB auto-fills a tiny **demo** catalog (no real address or personal lots)
-- Real catalog: keep `inventory.json` at the **repo root** (outside `app/`) and seed with:
+- Local (no `DATABASE_URL`): empty DB auto-fills a tiny **demo** catalog
+- Published Postgres: catalog is seeded at build by `scripts/seed-catalog.mjs`
+- Source of truth: repo-root `inventory.json` (outside the public static tree). Sync into the app pack with:
 
 ```bash
-# from repo root, against Postgres
-DATABASE_URL=... node scripts/seed-catalog-to-postgres.mjs
+# from repo root — refreshes app/scripts/household-catalog.seed.json
+node scripts/sync-household-catalog-seed.mjs
+
+# optional one-off against any Postgres
+cd app && DATABASE_URL=... node ../scripts/seed-catalog-to-postgres.mjs
 ```
 
 ## Auth
